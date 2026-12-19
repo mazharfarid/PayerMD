@@ -74,11 +74,10 @@ export function Header() {
 
       {/* Exact CureMD White Header: Logo Left, Stacked Utility + Nav & Square Shining Demo Button Right */}
       <div
-        className={`backdrop-blur-md transition-all duration-200 border-b ${
-          scrolled
+        className={`backdrop-blur-md transition-all duration-200 border-b ${scrolled
             ? "bg-white/98 border-mist shadow-md shadow-navy/8"
             : "bg-white border-mist/80"
-        }`}
+          }`}
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-2.5 lg:py-3 flex items-center justify-between gap-4">
           {/* Logo (Left, vertically centered) */}
@@ -97,44 +96,44 @@ export function Header() {
             />
           </Link>
 
-          {/* Desktop Right Side: Top Utility Row (Support • Sales + Phone) + Main Nav & Request Demo */}
-          <div className="hidden lg:flex flex-col items-end justify-center gap-1.5 ml-auto">
-            {/* Top Utility Links (Right-Aligned, exactly matching CureMD screenshot) */}
-            <div className="flex items-center gap-2.5 text-[13px] text-navy leading-none">
+          {/* Desktop Right Side: Top Utility Row (Support • Sales + Phone) + 4 Nav Buttons & Request Demo */}
+          <div className="hidden lg:flex flex-col items-end justify-center gap-1 ml-auto">
+            {/* Top Utility Links — Exact CureMD 15px light/regular style & tight spacing */}
+            <div className="flex items-center text-[15px] font-normal text-[#1f2937] leading-snug mb-1">
               <Link
                 href="/contact"
-                className="underline underline-offset-4 decoration-navy/60 hover:text-cobalt hover:decoration-cobalt transition-colors py-1 px-1"
+                className="underline decoration-1 underline-offset-[4px] hover:text-cobalt transition-colors py-0.5 px-1"
               >
                 Support
               </Link>
-              <span className="text-navy/60 select-none" aria-hidden="true">
+              <span className="mx-2 text-[10px] text-[#1f2937]/80 select-none" aria-hidden="true">
                 &bull;
               </span>
               <Link
                 href="/schedule-a-demo"
-                className="underline underline-offset-4 decoration-navy/60 hover:text-cobalt hover:decoration-cobalt transition-colors py-1 px-1"
+                className="underline decoration-1 underline-offset-[4px] hover:text-cobalt transition-colors py-0.5 px-1"
               >
                 Sales
               </Link>
               <a
                 href="tel:+18338347233"
-                className="font-medium text-navy hover:text-cobalt transition-colors py-1 pl-0.5 tracking-wide"
+                className="font-normal text-[#1f2937] hover:text-cobalt transition-colors py-0.5 pl-1.5"
               >
                 +1 (833) 834-7233
               </a>
             </div>
 
-            {/* Bottom Main Nav Row + Square Shining Request Demo Button */}
-            <div className="flex items-center gap-1 xl:gap-2">
+            {/* Bottom Main Nav Row (Exactly 4 Buttons: Solutions, Specialties, Company, Resources) + Request Demo */}
+            <div className="flex items-center gap-4 xl:gap-6">
               <nav
                 aria-label="Primary navigation"
-                className="flex items-center gap-1 xl:gap-2"
+                className="flex items-center gap-4 xl:gap-6"
               >
                 {(
                   [
                     { key: "solutions", label: "Solutions" },
                     { key: "specialties", label: "Specialties" },
-                    { key: "company", label: "About" },
+                    { key: "company", label: "Company" },
                     { key: "resources", label: "Resources" },
                   ] as const
                 ).map(({ key, label }) => {
@@ -147,43 +146,30 @@ export function Header() {
                       aria-haspopup="true"
                       onMouseEnter={() => setOpenMenu(key)}
                       onClick={() => setOpenMenu(isOpen ? null : key)}
-                      className={`relative inline-flex items-center gap-1.5 px-3.5 py-2.5 text-[16px] font-medium transition-colors cursor-pointer min-h-[44px] ${
-                        isOpen
+                      className={`relative inline-flex items-center gap-1.5 px-1.5 py-2.5 text-[16px] font-normal transition-colors cursor-pointer min-h-[44px] ${isOpen
                           ? "text-cobalt"
-                          : "text-navy hover:text-cobalt"
-                      }`}
+                          : "text-[#111827] hover:text-cobalt"
+                        }`}
                     >
                       <span>{label}</span>
                       <ChevronDown
-                        className={`w-4 h-4 stroke-[1.75] transition-transform duration-200 ${
-                          isOpen ? "rotate-180 text-teal" : "text-navy/70"
-                        }`}
+                        className={`w-4 h-4 stroke-[1.5] transition-transform duration-200 ${isOpen ? "rotate-180 text-teal" : "text-[#111827]/75"
+                          }`}
                         aria-hidden="true"
                       />
                       {isOpen && (
                         <span
-                          className="absolute inset-x-3 bottom-0.5 h-[2px] rounded-full bg-teal"
+                          className="absolute inset-x-1 bottom-0.5 h-[2px] rounded-full bg-teal"
                           aria-hidden="true"
                         />
                       )}
                     </button>
                   );
                 })}
-
-                <Link
-                  href="/contact"
-                  className={`inline-flex items-center px-3.5 py-2.5 text-[16px] font-medium transition-colors min-h-[44px] ${
-                    pathname === "/contact"
-                      ? "text-cobalt"
-                      : "text-navy hover:text-cobalt"
-                  }`}
-                >
-                  Contact
-                </Link>
               </nav>
 
-              {/* Square Request Demo Button with Shining Outside Border */}
-              <div className="pl-3 xl:pl-4">
+              {/* Square Request Demo Button — Exact CureMD size, no visible border, tight subtle shine */}
+              <div className="pl-2">
                 <Link href="/schedule-a-demo" className="btn-demo">
                   <span>Request Demo</span>
                 </Link>
@@ -412,9 +398,8 @@ export function Header() {
               >
                 Solutions
                 <ChevronDown
-                  className={`w-5 h-5 transition-transform ${
-                    mobileSection === "solutions" ? "rotate-180 text-teal" : ""
-                  }`}
+                  className={`w-5 h-5 transition-transform ${mobileSection === "solutions" ? "rotate-180 text-teal" : ""
+                    }`}
                   aria-hidden="true"
                 />
               </button>
@@ -451,9 +436,8 @@ export function Header() {
               >
                 Specialties
                 <ChevronDown
-                  className={`w-5 h-5 transition-transform ${
-                    mobileSection === "specialties" ? "rotate-180 text-teal" : ""
-                  }`}
+                  className={`w-5 h-5 transition-transform ${mobileSection === "specialties" ? "rotate-180 text-teal" : ""
+                    }`}
                   aria-hidden="true"
                 />
               </button>

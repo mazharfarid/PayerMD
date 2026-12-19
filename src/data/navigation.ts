@@ -103,36 +103,36 @@ export const SPECIALTIES_MENU: NavItem[] = [
 
 export const RESOURCES_MENU: NavItem[] = [
   {
-    title: "Healthcare RCM Blog",
+    title: "Blog",
     href: "/blog",
     description: "Actionable articles on AI billing, coding compliance, and revenue integrity.",
     icon: "BookOpen",
   },
   {
-    title: "Whitepapers & Guides",
+    title: "Whitepapers",
     href: "/whitepapers",
     description: "Deep-dive executive research on CMS rules and preventing revenue leakage.",
     icon: "FileText",
   },
   {
-    title: "All Solutions Overview",
-    href: "/solutions",
-    description: "Explore PayerMD's complete modular revenue cycle service suite.",
-    icon: "LayoutGrid",
+    title: "AI in Medical Billing",
+    href: "/ai-in-medical-billing-how-intelligent-automation-is-reshaping-revenue-for-physician-practices",
+    description: "How intelligent automation is reshaping revenue for physician practices.",
+    icon: "Sparkles",
   },
   {
-    title: "All Specialties Directory",
-    href: "/specialties",
-    description: "Browse 60+ supported medical specialties and dedicated billing pods.",
-    icon: "Building2",
+    title: "Revenue Leakage Guide",
+    href: "/revenue-leakage-in-physician-practices",
+    description: "How hidden billing gaps quietly erode collections and how to close them.",
+    icon: "TrendingUp",
   },
 ];
 
 export const COMPANY_MENU: NavItem[] = [
   {
-    title: "About PayerMD",
+    title: "About Us",
     href: "/about",
-    description: "Our mission, HIPAA-compliant operations, and nationwide RCM specialists.",
+    description: "Two decades of precision in medical billing excellence across all 50 states.",
     icon: "Building",
   },
   {

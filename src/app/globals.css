@@ -59,22 +59,19 @@
     linear-gradient(180deg, #ffffff 0%, #f4f8fb 100%);
 }
 
-/* CureMD-style Square Request Demo Button with Shining Outside Border (WCAG AA compliant teal) */
+/* CureMD-style Square Request Demo Button — No visible border, tight subtle outer shine */
 @keyframes demoBorderShine {
-
   0%,
   100% {
     box-shadow:
-      0 0 0 2px rgba(20, 196, 192, 0.45),
-      0 0 14px rgba(20, 196, 192, 0.55),
-      0 2px 8px rgba(0, 118, 122, 0.28);
+      0 0 5px 1px rgba(0, 163, 166, 0.30),
+      0 1px 3px rgba(0, 94, 98, 0.16);
   }
 
   50% {
     box-shadow:
-      0 0 0 3px rgba(20, 196, 192, 0.8),
-      0 0 22px rgba(20, 196, 192, 0.8),
-      0 4px 12px rgba(0, 118, 122, 0.38);
+      0 0 8px 2px rgba(20, 196, 192, 0.42),
+      0 2px 5px rgba(0, 94, 98, 0.20);
   }
 }
 
@@ -87,25 +84,24 @@
   border-radius: 6px;
   background-color: #00767A;
   color: #ffffff;
-  font-weight: 600;
-  font-size: 15px;
+  font-weight: 500;
+  font-size: 16px;
   line-height: 1;
-  letter-spacing: 0.01em;
-  padding: 12px 24px;
-  min-height: 44px;
-  border: 1.5px solid #14C4C0;
-  animation: demoBorderShine 2.6s ease-in-out infinite;
-  transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+  letter-spacing: 0.005em;
+  padding: 0 28px;
+  min-width: 152px;
+  height: 48px;
+  border: none;
+  animation: demoBorderShine 2.8s ease-in-out infinite;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn-demo:hover {
   background-color: #005E62;
-  border-color: #5CE6E2;
   transform: translateY(-1px);
   box-shadow:
-    0 0 0 3px rgba(20, 196, 192, 0.85),
-    0 0 24px rgba(20, 196, 192, 0.85),
-    0 6px 16px rgba(0, 94, 98, 0.4);
+    0 0 10px 2px rgba(20, 196, 192, 0.48),
+    0 3px 8px rgba(0, 94, 98, 0.24);
 }
 
 .btn-demo:active {
@@ -113,9 +109,9 @@
 }
 
 .btn-demo-lg {
-  padding: 15px 30px;
-  font-size: 15px;
-  min-height: 50px;
+  padding: 0 32px;
+  font-size: 16px;
+  height: 50px;
 }
 
 @keyframes fadeUp {
