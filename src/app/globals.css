@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-navy: #002657;
+  --color-navy-dark: #001B40;
+  --color-cobalt: #0066CC;
+  --color-cobalt-dark: #0052A3;
+  --color-teal: #00A3A6;
+  --color-teal-deep: #008B94;
+  --color-aqua: #14C4C0;
+  --color-ice: #F4F8FB;
+  --color-mist: #E2EBF2;
+  --color-slate-body: #4A5D73;
+  --font-sans: var(--font-plus-jakarta), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #4a5d73;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: #002657;
+    letter-spacing: -0.02em;
+  }
+}
+
+.brand-gradient {
+  background: linear-gradient(135deg, #0066CC 0%, #00A3A6 55%, #14C4C0 100%);
+}
+
+.brand-gradient-text {
+  background: linear-gradient(135deg, #0066CC 0%, #00A3A6 55%, #14C4C0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-mesh {
+  background:
+    radial-gradient(ellipse 65% 55% at 80% 15%, rgba(20, 196, 192, 0.12) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 50% at 10% 90%, rgba(0, 102, 204, 0.08) 0%, transparent 60%),
+    linear-gradient(180deg, #ffffff 0%, #f4f8fb 100%);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fade-up {
+    animation: none;
+  }
+}
