@@ -64,7 +64,7 @@ export function PageHeroBanner({
         {breadcrumbs && breadcrumbs.length > 0 && (
           <nav
             aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-white/70 mb-5"
+            className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-white/85 mb-5"
           >
             {breadcrumbs.map((crumb, idx) => {
               const isLast = idx === breadcrumbs.length - 1;

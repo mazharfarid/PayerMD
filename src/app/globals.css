@@ -3,14 +3,14 @@
 @theme inline {
   --color-navy: #002657;
   --color-navy-dark: #001B40;
-  --color-cobalt: #0066CC;
-  --color-cobalt-dark: #0052A3;
-  --color-teal: #00A3A6;
-  --color-teal-deep: #008B94;
+  --color-cobalt: #005BB5;
+  --color-cobalt-dark: #00478F;
+  --color-teal: #00767A;
+  --color-teal-deep: #005E62;
   --color-aqua: #14C4C0;
   --color-ice: #F4F8FB;
   --color-mist: #E2EBF2;
-  --color-slate-body: #4A5D73;
+  --color-slate-body: #415469;
   --font-sans: var(--font-plus-jakarta), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 }
 
@@ -23,7 +23,7 @@
 
   body {
     background-color: #ffffff;
-    color: #4a5d73;
+    color: #415469;
     font-family: var(--font-sans);
     font-size: 16px;
     line-height: 1.65;
@@ -42,11 +42,11 @@
 }
 
 .brand-gradient {
-  background: linear-gradient(135deg, #0066CC 0%, #00A3A6 55%, #14C4C0 100%);
+  background: linear-gradient(135deg, #005BB5 0%, #00767A 55%, #14C4C0 100%);
 }
 
 .brand-gradient-text {
-  background: linear-gradient(135deg, #0066CC 0%, #00A3A6 55%, #14C4C0 100%);
+  background: linear-gradient(135deg, #005BB5 0%, #00767A 55%, #008B94 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -55,33 +55,57 @@
 .hero-mesh {
   background:
     radial-gradient(ellipse 65% 55% at 80% 15%, rgba(20, 196, 192, 0.12) 0%, transparent 65%),
-    radial-gradient(ellipse 55% 50% at 10% 90%, rgba(0, 102, 204, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 50% at 10% 90%, rgba(0, 91, 181, 0.08) 0%, transparent 60%),
     linear-gradient(180deg, #ffffff 0%, #f4f8fb 100%);
 }
 
-/* CureMD-style Demo CTA Button (PayerMD teal color scheme) */
+/* CureMD-style Square Request Demo Button with Shining Outside Border (WCAG AA compliant teal) */
+@keyframes demoBorderShine {
+
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 2px rgba(20, 196, 192, 0.45),
+      0 0 14px rgba(20, 196, 192, 0.55),
+      0 2px 8px rgba(0, 118, 122, 0.28);
+  }
+
+  50% {
+    box-shadow:
+      0 0 0 3px rgba(20, 196, 192, 0.8),
+      0 0 22px rgba(20, 196, 192, 0.8),
+      0 4px 12px rgba(0, 118, 122, 0.38);
+  }
+}
+
 .btn-demo {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 9999px;
-  background-color: #00A3A6;
+  border-radius: 6px;
+  background-color: #00767A;
   color: #ffffff;
   font-weight: 600;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
   letter-spacing: 0.01em;
-  padding: 12px 26px;
-  min-height: 42px;
-  box-shadow: 0 4px 14px rgba(0, 163, 166, 0.32);
-  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 12px 24px;
+  min-height: 44px;
+  border: 1.5px solid #14C4C0;
+  animation: demoBorderShine 2.6s ease-in-out infinite;
+  transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
 }
 
 .btn-demo:hover {
-  background-color: #008B94;
+  background-color: #005E62;
+  border-color: #5CE6E2;
   transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(0, 139, 148, 0.4);
+  box-shadow:
+    0 0 0 3px rgba(20, 196, 192, 0.85),
+    0 0 24px rgba(20, 196, 192, 0.85),
+    0 6px 16px rgba(0, 94, 98, 0.4);
 }
 
 .btn-demo:active {
@@ -89,7 +113,7 @@
 }
 
 .btn-demo-lg {
-  padding: 15px 32px;
+  padding: 15px 30px;
   font-size: 15px;
   min-height: 50px;
 }
@@ -146,7 +170,8 @@
 
   .animate-fade-up,
   .animate-logo-spin,
-  .animate-ring-spin {
+  .animate-ring-spin,
+  .btn-demo {
     animation: none;
   }
 }

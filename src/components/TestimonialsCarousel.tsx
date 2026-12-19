@@ -58,7 +58,7 @@ export function TestimonialsCarousel() {
           >
             <div>
               <div className="flex items-center justify-between mb-5">
-                <div className="flex items-center gap-0.5 text-teal" aria-label="5 out of 5 stars">
+                <div role="img" className="flex items-center gap-0.5 text-teal" aria-label="5 out of 5 stars">
                   {Array.from({ length: 5 }).map((_, s) => (
                     <Star key={s} className="w-4 h-4 fill-teal text-teal" aria-hidden="true" />
                   ))}
@@ -90,17 +90,21 @@ export function TestimonialsCarousel() {
         >
           <ChevronLeft className="w-5 h-5" />
         </button>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1">
           {TESTIMONIALS.map((_, i) => (
             <button
               key={i}
               type="button"
               aria-label={`Show testimonial ${i + 1}`}
               onClick={() => setStartIndex(i)}
-              className={`h-2.5 rounded-full transition-all cursor-pointer ${
-                startIndex === i ? "w-7 bg-teal" : "w-2.5 bg-mist hover:bg-cobalt/40"
-              }`}
-            />
+              className="min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-full cursor-pointer focus-visible:outline-2 focus-visible:outline-cobalt"
+            >
+              <span
+                className={`block h-2.5 rounded-full transition-all ${
+                  startIndex === i ? "w-7 bg-teal" : "w-2.5 bg-mist hover:bg-cobalt/50"
+                }`}
+              />
+            </button>
           ))}
         </div>
         <button

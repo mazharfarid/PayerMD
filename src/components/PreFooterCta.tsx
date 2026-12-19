@@ -41,12 +41,12 @@ export function PreFooterCta({
               href="/schedule-a-demo"
               className="btn-demo btn-demo-lg"
             >
-              <span>Request a Demo</span>
+              <span>Request Demo</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
             <a
               href={BRAND.phoneHref}
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/25 text-white font-semibold text-[15px] transition-colors min-h-[50px]"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-[6px] bg-white/10 hover:bg-white/15 border border-white/30 text-white font-semibold text-[15px] transition-colors min-h-[50px]"
             >
               <Phone className="w-4 h-4 text-aqua" aria-hidden="true" />
               <span>{BRAND.phone}</span>

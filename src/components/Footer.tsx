@@ -22,7 +22,7 @@ export function Footer() {
                 className="h-9 w-auto object-contain"
               />
             </Link>
-            <p className="text-sm text-white/75 leading-relaxed max-w-sm">
+            <p className="text-sm text-white/85 leading-relaxed max-w-sm">
               Technology-enabled medical billing and Revenue Cycle Management (RCM) for U.S. healthcare practices. Simplifying billing, amplifying revenue across all 50 states.
             </p>
             <div className="space-y-2.5 text-sm">
@@ -40,7 +40,7 @@ export function Footer() {
                 <Mail className="w-4 h-4 text-aqua shrink-0" aria-hidden="true" />
                 <span>{BRAND.email}</span>
               </a>
-              <div className="flex items-start gap-2.5 text-white/75">
+              <div className="flex items-start gap-2.5 text-white/85">
                 <MapPin className="w-4 h-4 text-aqua shrink-0 mt-0.5" aria-hidden="true" />
                 <span>{BRAND.address}</span>
               </div>
@@ -68,12 +68,12 @@ export function Footer() {
             <h3 className="text-sm font-bold uppercase tracking-wider text-white mb-4">
               Solutions
             </h3>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-1 text-sm">
               {allSolutions.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-white/75 hover:text-aqua transition-colors"
+                    className="inline-block py-1 text-white/85 hover:text-aqua transition-colors"
                   >
                     {item.title}
                   </Link>
@@ -87,12 +87,12 @@ export function Footer() {
             <h3 className="text-sm font-bold uppercase tracking-wider text-white mb-4">
               Specialties
             </h3>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-y-2.5 gap-x-4 text-sm">
+            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-y-1 gap-x-4 text-sm">
               {SPECIALTIES_MENU.slice(0, 9).map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-white/75 hover:text-aqua transition-colors"
+                    className="inline-block py-1 text-white/85 hover:text-aqua transition-colors"
                   >
                     {item.title}
                   </Link>
@@ -101,7 +101,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/specialties"
-                  className="text-aqua font-semibold hover:underline"
+                  className="inline-block py-1 text-aqua font-semibold hover:underline"
                 >
                   View all 14+ specialties &rarr;
                 </Link>
@@ -114,38 +114,38 @@ export function Footer() {
             <h3 className="text-sm font-bold uppercase tracking-wider text-white mb-4">
               Company
             </h3>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-1 text-sm">
               <li>
-                <Link href="/about" className="text-white/75 hover:text-aqua transition-colors">
+                <Link href="/about" className="inline-block py-1 text-white/85 hover:text-aqua transition-colors">
                   About Us
                 </Link>
               </li>
               <li>
-                <Link href="/solutions" className="text-white/75 hover:text-aqua transition-colors">
+                <Link href="/solutions" className="inline-block py-1 text-white/85 hover:text-aqua transition-colors">
                   All Solutions
                 </Link>
               </li>
               <li>
-                <Link href="/blog" className="text-white/75 hover:text-aqua transition-colors">
+                <Link href="/blog" className="inline-block py-1 text-white/85 hover:text-aqua transition-colors">
                   RCM Blog
                 </Link>
               </li>
               <li>
-                <Link href="/whitepapers" className="text-white/75 hover:text-aqua transition-colors">
+                <Link href="/whitepapers" className="inline-block py-1 text-white/85 hover:text-aqua transition-colors">
                   Whitepapers
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="text-white/75 hover:text-aqua transition-colors">
+                <Link href="/contact" className="inline-block py-1 text-white/85 hover:text-aqua transition-colors">
                   Contact Us
                 </Link>
               </li>
               <li>
                 <Link
                   href="/schedule-a-demo"
-                  className="text-aqua font-semibold hover:underline"
+                  className="inline-block py-1 text-aqua font-semibold hover:underline"
                 >
-                  Request a Demo
+                  Request Demo
                 </Link>
               </li>
             </ul>
@@ -153,18 +153,18 @@ export function Footer() {
         </div>
 
         {/* Bottom Legal Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/65">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/85">
           <p>
             &copy; {new Date().getFullYear()} {BRAND.legalName}. All rights reserved. CPT&reg; is a registered trademark of the American Medical Association.
           </p>
           <div className="flex items-center gap-6">
-            <Link href="/privacy-policy" className="hover:text-aqua transition-colors">
+            <Link href="/privacy-policy" className="py-1.5 inline-block hover:text-aqua transition-colors">
               Privacy Policy
             </Link>
-            <Link href="/terms-and-conditions" className="hover:text-aqua transition-colors">
+            <Link href="/terms-and-conditions" className="py-1.5 inline-block hover:text-aqua transition-colors">
               Terms &amp; Conditions
             </Link>
-            <Link href="/sitemap.xml" className="hover:text-aqua transition-colors">
+            <Link href="/sitemap.xml" className="py-1.5 inline-block hover:text-aqua transition-colors">
               Sitemap
             </Link>
           </div>

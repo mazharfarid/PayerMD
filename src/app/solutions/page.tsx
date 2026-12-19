@@ -2,37 +2,48 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import { SOLUTIONS_MENU } from "@/data/navigation";
+import { getPageContent } from "@/lib/content";
 import { DynamicIcon } from "@/components/IconMap";
 import { PreFooterCta } from "@/components/PreFooterCta";
 import { PageHeroBanner } from "@/components/PageHeroBanner";
+import { PageSectionsList } from "@/components/PageSectionsList";
+
+const page = getPageContent("solutions");
 
 export const metadata: Metadata = {
-  title: "Medical Billing Solutions for U.S. Healthcare Practices",
+  title:
+    page?.title.replace(/\s*\|\s*PayerMD\s*$/i, "") ||
+    "Advanced Medical Billing Solutions Across the Revenue Cycle",
   description:
-    "Explore PayerMD's complete suite of Revenue Cycle Management solutions: eligibility verification, prior authorizations, coding, denial management, credentialing, and analytics.",
+    page?.description ||
+    "Explore PayerMD's complete suite of Revenue Cycle Management solutions across billing, coding, credentialing, denials, A/R, and analytics.",
   alternates: { canonical: "/solutions" },
 };
 
 export default function SolutionsPage() {
+  const hero = page?.hero;
+
   return (
     <>
       <PageHeroBanner
         badge="Complete RCM Suite"
-        badgeIcon={<ShieldCheck className="w-3.5 h-3.5" />}
-        title="Medical Billing & Revenue Cycle Solutions Built for Speed and Accuracy"
-        description="Choose full-service end-to-end Revenue Cycle Management or modular billing support tailored to your practice’s EHR, specialty, and payer mix."
+        badgeIcon={<ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />}
+        title={hero?.h1 || "Advanced Medical Billing Solutions Across the Revenue Cycle"}
+        subtitle={hero?.subtitle || undefined}
+        description={hero?.intro || undefined}
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Solutions" },
         ]}
         actions={
           <Link href="/schedule-a-demo" className="btn-demo btn-demo-lg">
-            <span>Request a Demo</span>
-            <ArrowRight className="w-4 h-4" />
+            <span>Request Demo</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
         }
       />
 
+      {/* Interactive Solutions Navigation Directory */}
       <section className="py-16 lg:py-24 bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-16">
           {SOLUTIONS_MENU.map((group) => (
@@ -63,7 +74,7 @@ export default function SolutionsPage() {
                     </div>
                     <div className="mt-6 pt-4 border-t border-mist/70 inline-flex items-center gap-1.5 text-sm font-semibold text-cobalt group-hover:text-teal">
                       <span>View solution details</span>
-                      <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                      <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                     </div>
                   </Link>
                 ))}
@@ -73,8 +84,12 @@ export default function SolutionsPage() {
         </div>
       </section>
 
+      {/* Full Original PayerMD Solutions Content Sections */}
+      {page && (
+        <PageSectionsList sections={page.sections} faqs={page.faqs} startAlt />
+      )}
+
       <PreFooterCta />
     </>
   );
 }
-

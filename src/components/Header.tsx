@@ -9,8 +9,6 @@ import {
   Menu,
   X,
   Phone,
-  Headphones,
-  BriefcaseMedical,
   ShieldCheck,
   ArrowRight,
 } from "lucide-react";
@@ -74,125 +72,122 @@ export function Header() {
         Skip to main content
       </a>
 
-      {/* CureMD-style Top Utility Bar — Sales, Support & Phone LEFT-ALIGNED */}
-      <div className="bg-navy text-white/90 text-[12px] border-b border-white/10">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-start">
-          <div className="flex items-center gap-3 sm:gap-5">
-            <Link
-              href="/schedule-a-demo"
-              className="inline-flex items-center gap-1.5 text-white/90 hover:text-aqua transition-colors font-medium"
-            >
-              <BriefcaseMedical className="w-3.5 h-3.5 text-aqua" aria-hidden="true" />
-              <span>Sales</span>
-            </Link>
-
-            <span className="h-3.5 w-px bg-white/20" aria-hidden="true" />
-
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-1.5 text-white/90 hover:text-aqua transition-colors font-medium"
-            >
-              <Headphones className="w-3.5 h-3.5 text-aqua" aria-hidden="true" />
-              <span>Support</span>
-            </Link>
-
-            <span className="h-3.5 w-px bg-white/20" aria-hidden="true" />
-
-            <a
-              href="tel:+18338347233"
-              className="inline-flex items-center gap-1.5 text-white hover:text-aqua transition-colors font-semibold tracking-wide"
-            >
-              <Phone className="w-3.5 h-3.5 text-aqua" aria-hidden="true" />
-              <span>+1 (833) 834-7233</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Sticky Navigation Bar — Logo Left, Nav Links & Demo CTA RIGHT-ALIGNED (CureMD layout) */}
+      {/* Exact CureMD White Header: Logo Left, Stacked Utility + Nav & Square Shining Demo Button Right */}
       <div
-        className={`backdrop-blur-md transition-all duration-200 border-b ${scrolled
-            ? "bg-white/97 border-mist shadow-md shadow-navy/5"
-            : "bg-white border-mist/70"
-          }`}
+        className={`backdrop-blur-md transition-all duration-200 border-b ${
+          scrolled
+            ? "bg-white/98 border-mist shadow-md shadow-navy/8"
+            : "bg-white border-mist/80"
+        }`}
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-[76px] flex items-center justify-between gap-4">
-          {/* Logo (Left) */}
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-2.5 lg:py-3 flex items-center justify-between gap-4">
+          {/* Logo (Left, vertically centered) */}
           <Link
             href="/"
-            className="flex items-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt rounded-md"
+            className="flex items-center shrink-0 py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt rounded-md"
             aria-label="PayerMD Home"
           >
             <Image
               src="/images/logo.png"
               alt="PayerMD Healthcare Logo"
-              width={176}
-              height={44}
+              width={196}
+              height={48}
               priority
-              className="h-9 sm:h-10 w-auto object-contain"
+              className="h-10 sm:h-12 w-auto object-contain"
             />
           </Link>
 
-          {/* Right-Aligned Desktop Nav Links + CureMD-style Demo Button */}
-          <div className="hidden lg:flex items-center ml-auto gap-1 xl:gap-2">
-            <nav
-              aria-label="Primary navigation"
-              className="flex items-center gap-0.5 xl:gap-1"
-            >
-              {(
-                [
-                  { key: "solutions", label: "Solutions" },
-                  { key: "specialties", label: "Specialties" },
-                  { key: "resources", label: "Resources" },
-                  { key: "company", label: "About" },
-                ] as const
-              ).map(({ key, label }) => {
-                const isOpen = openMenu === key;
-                return (
-                  <button
-                    key={key}
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-haspopup="true"
-                    onMouseEnter={() => setOpenMenu(key)}
-                    onClick={() => setOpenMenu(isOpen ? null : key)}
-                    className={`relative inline-flex items-center gap-1 px-3.5 py-2.5 text-[15px] font-medium transition-colors cursor-pointer ${isOpen
-                        ? "text-cobalt"
-                        : "text-navy hover:text-cobalt"
-                      }`}
-                  >
-                    <span>{label}</span>
-                    <ChevronDown
-                      className={`w-3.5 h-3.5 transition-transform duration-200 ${isOpen ? "rotate-180 text-teal" : "text-slate-body/60"
-                        }`}
-                      aria-hidden="true"
-                    />
-                    {isOpen && (
-                      <span
-                        className="absolute inset-x-3 bottom-0.5 h-[2px] rounded-full bg-teal"
-                        aria-hidden="true"
-                      />
-                    )}
-                  </button>
-                );
-              })}
-
+          {/* Desktop Right Side: Top Utility Row (Support • Sales + Phone) + Main Nav & Request Demo */}
+          <div className="hidden lg:flex flex-col items-end justify-center gap-1.5 ml-auto">
+            {/* Top Utility Links (Right-Aligned, exactly matching CureMD screenshot) */}
+            <div className="flex items-center gap-2.5 text-[13px] text-navy leading-none">
               <Link
                 href="/contact"
-                className={`px-3.5 py-2.5 text-[15px] font-medium transition-colors ${pathname === "/contact"
-                    ? "text-cobalt"
-                    : "text-navy hover:text-cobalt"
-                  }`}
+                className="underline underline-offset-4 decoration-navy/60 hover:text-cobalt hover:decoration-cobalt transition-colors py-1 px-1"
               >
-                Contact
+                Support
               </Link>
-            </nav>
+              <span className="text-navy/60 select-none" aria-hidden="true">
+                &bull;
+              </span>
+              <Link
+                href="/schedule-a-demo"
+                className="underline underline-offset-4 decoration-navy/60 hover:text-cobalt hover:decoration-cobalt transition-colors py-1 px-1"
+              >
+                Sales
+              </Link>
+              <a
+                href="tel:+18338347233"
+                className="font-medium text-navy hover:text-cobalt transition-colors py-1 pl-0.5 tracking-wide"
+              >
+                +1 (833) 834-7233
+              </a>
+            </div>
 
-            {/* CureMD-style Pill Demo Button (PayerMD Teal Color) */}
-            <div className="pl-3 xl:pl-4">
-              <Link href="/schedule-a-demo" className="btn-demo">
-                <span>Request a Demo</span>
-              </Link>
+            {/* Bottom Main Nav Row + Square Shining Request Demo Button */}
+            <div className="flex items-center gap-1 xl:gap-2">
+              <nav
+                aria-label="Primary navigation"
+                className="flex items-center gap-1 xl:gap-2"
+              >
+                {(
+                  [
+                    { key: "solutions", label: "Solutions" },
+                    { key: "specialties", label: "Specialties" },
+                    { key: "company", label: "About" },
+                    { key: "resources", label: "Resources" },
+                  ] as const
+                ).map(({ key, label }) => {
+                  const isOpen = openMenu === key;
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-haspopup="true"
+                      onMouseEnter={() => setOpenMenu(key)}
+                      onClick={() => setOpenMenu(isOpen ? null : key)}
+                      className={`relative inline-flex items-center gap-1.5 px-3.5 py-2.5 text-[16px] font-medium transition-colors cursor-pointer min-h-[44px] ${
+                        isOpen
+                          ? "text-cobalt"
+                          : "text-navy hover:text-cobalt"
+                      }`}
+                    >
+                      <span>{label}</span>
+                      <ChevronDown
+                        className={`w-4 h-4 stroke-[1.75] transition-transform duration-200 ${
+                          isOpen ? "rotate-180 text-teal" : "text-navy/70"
+                        }`}
+                        aria-hidden="true"
+                      />
+                      {isOpen && (
+                        <span
+                          className="absolute inset-x-3 bottom-0.5 h-[2px] rounded-full bg-teal"
+                          aria-hidden="true"
+                        />
+                      )}
+                    </button>
+                  );
+                })}
+
+                <Link
+                  href="/contact"
+                  className={`inline-flex items-center px-3.5 py-2.5 text-[16px] font-medium transition-colors min-h-[44px] ${
+                    pathname === "/contact"
+                      ? "text-cobalt"
+                      : "text-navy hover:text-cobalt"
+                  }`}
+                >
+                  Contact
+                </Link>
+              </nav>
+
+              {/* Square Request Demo Button with Shining Outside Border */}
+              <div className="pl-3 xl:pl-4">
+                <Link href="/schedule-a-demo" className="btn-demo">
+                  <span>Request Demo</span>
+                </Link>
+              </div>
             </div>
           </div>
 
@@ -259,13 +254,13 @@ export function Header() {
                   <div className="col-span-3 rounded-2xl bg-navy text-white p-6 flex flex-col justify-between">
                     <div>
                       <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-aqua mb-2">
-                        <ShieldCheck className="w-4 h-4" />
+                        <ShieldCheck className="w-4 h-4" aria-hidden="true" />
                         Free Revenue Cycle Audit
                       </span>
                       <h3 className="text-lg font-bold text-white leading-snug">
                         Uncover Hidden Revenue Leakage in 48 Hours
                       </h3>
-                      <p className="text-xs text-white/80 mt-2 leading-relaxed">
+                      <p className="text-xs text-white/85 mt-2 leading-relaxed">
                         Our certified RCM specialists review your denials, aging A/R, and payer mix to pinpoint immediate collection gains.
                       </p>
                     </div>
@@ -276,12 +271,12 @@ export function Header() {
                         className="btn-demo w-full"
                       >
                         Schedule Audit
-                        <ArrowRight className="w-4 h-4" />
+                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
                       </Link>
                       <Link
                         href="/solutions"
                         onClick={() => setOpenMenu(null)}
-                        className="text-center text-xs text-aqua hover:underline py-1"
+                        className="text-center text-xs text-aqua hover:underline py-1.5"
                       >
                         View all solutions &rarr;
                       </Link>
@@ -304,10 +299,10 @@ export function Header() {
                     <Link
                       href="/specialties"
                       onClick={() => setOpenMenu(null)}
-                      className="inline-flex items-center gap-1 text-sm font-semibold text-cobalt hover:text-teal transition-colors"
+                      className="inline-flex items-center gap-1 text-sm font-semibold text-cobalt hover:text-teal transition-colors py-1"
                     >
                       Explore all specialties
-                      <ArrowRight className="w-4 h-4" />
+                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
                     </Link>
                   </div>
                   <div className="grid grid-cols-4 gap-2.5">
@@ -387,8 +382,24 @@ export function Header() {
 
       {/* Mobile Slide-Out Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-[112px] bottom-0 bg-white z-50 overflow-y-auto border-t border-mist">
+        <div className="lg:hidden fixed inset-x-0 top-[68px] bottom-0 bg-white z-50 overflow-y-auto border-t border-mist">
           <div className="px-4 py-5 space-y-2">
+            {/* Mobile Quick Support & Sales Row */}
+            <div className="flex items-center justify-between gap-3 pb-3 mb-2 border-b border-mist text-sm">
+              <div className="flex items-center gap-3">
+                <Link href="/contact" className="underline text-navy font-medium py-1">
+                  Support
+                </Link>
+                <span className="text-slate-body" aria-hidden="true">&bull;</span>
+                <Link href="/schedule-a-demo" className="underline text-navy font-medium py-1">
+                  Sales
+                </Link>
+              </div>
+              <a href="tel:+18338347233" className="font-semibold text-cobalt py-1">
+                +1 (833) 834-7233
+              </a>
+            </div>
+
             {/* Solutions Accordion */}
             <div className="border-b border-mist pb-2">
               <button
@@ -401,8 +412,10 @@ export function Header() {
               >
                 Solutions
                 <ChevronDown
-                  className={`w-5 h-5 transition-transform ${mobileSection === "solutions" ? "rotate-180 text-teal" : ""
-                    }`}
+                  className={`w-5 h-5 transition-transform ${
+                    mobileSection === "solutions" ? "rotate-180 text-teal" : ""
+                  }`}
+                  aria-hidden="true"
                 />
               </button>
               {mobileSection === "solutions" && (
@@ -438,8 +451,10 @@ export function Header() {
               >
                 Specialties
                 <ChevronDown
-                  className={`w-5 h-5 transition-transform ${mobileSection === "specialties" ? "rotate-180 text-teal" : ""
-                    }`}
+                  className={`w-5 h-5 transition-transform ${
+                    mobileSection === "specialties" ? "rotate-180 text-teal" : ""
+                  }`}
+                  aria-hidden="true"
                 />
               </button>
               {mobileSection === "specialties" && (
@@ -487,13 +502,13 @@ export function Header() {
                 href="/schedule-a-demo"
                 className="btn-demo btn-demo-lg w-full"
               >
-                Request a Demo
+                Request Demo
               </Link>
               <a
                 href="tel:+18338347233"
-                className="flex items-center justify-center gap-2 w-full py-3.5 px-5 rounded-full border border-mist text-navy font-semibold text-base min-h-[48px]"
+                className="flex items-center justify-center gap-2 w-full py-3.5 px-5 rounded-md border border-mist text-navy font-semibold text-base min-h-[48px]"
               >
-                <Phone className="w-4 h-4 text-teal" />
+                <Phone className="w-4 h-4 text-teal" aria-hidden="true" />
                 Call +1 (833) 834-7233
               </a>
             </div>

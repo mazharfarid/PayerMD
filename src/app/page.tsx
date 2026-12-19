@@ -112,15 +112,15 @@ export default function HomePage() {
               </strong>
             </p>
 
-            {/* Primary & Secondary CureMD-Style Pill CTAs */}
+            {/* Primary & Secondary CureMD-Style CTAs */}
             <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
               <Link href="/schedule-a-demo" className="btn-demo btn-demo-lg">
-                <span>Request a Demo</span>
+                <span>Request Demo</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
               <Link
                 href="/solutions"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/30 backdrop-blur-xs font-semibold text-[15px] transition-all min-h-[50px]"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-[6px] bg-white/10 hover:bg-white/20 text-white border border-white/35 backdrop-blur-xs font-semibold text-[15px] transition-all min-h-[50px]"
               >
                 <span>Explore Solutions</span>
               </Link>
@@ -134,7 +134,7 @@ export default function HomePage() {
                 </div>
                 <div>
                   <div className="text-xs font-bold text-white">HIPAA Compliant</div>
-                  <div className="text-[11px] text-white/70">End-to-end PHI security</div>
+                  <div className="text-[11px] text-white/85">End-to-end PHI security</div>
                 </div>
               </div>
               <div className="flex items-center gap-2.5">
@@ -143,7 +143,7 @@ export default function HomePage() {
                 </div>
                 <div>
                   <div className="text-xs font-bold text-white">SOC 2 Aligned</div>
-                  <div className="text-[11px] text-white/70">Audited billing controls</div>
+                  <div className="text-[11px] text-white/85">Audited billing controls</div>
                 </div>
               </div>
               <div className="flex items-center gap-2.5">
@@ -152,7 +152,7 @@ export default function HomePage() {
                 </div>
                 <div>
                   <div className="text-xs font-bold text-white">99.2% Accuracy</div>
-                  <div className="text-[11px] text-white/70">First-pass claim acceptance</div>
+                  <div className="text-[11px] text-white/85">First-pass claim acceptance</div>
                 </div>
               </div>
             </div>

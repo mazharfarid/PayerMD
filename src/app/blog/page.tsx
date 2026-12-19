@@ -1,43 +1,66 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BookOpen } from "lucide-react";
+import { getPageContent } from "@/lib/content";
 import { PreFooterCta } from "@/components/PreFooterCta";
 import { PageHeroBanner } from "@/components/PageHeroBanner";
 
+const page = getPageContent("blog");
+const aiArticle = getPageContent(
+  "ai-in-medical-billing-how-intelligent-automation-is-reshaping-revenue-for-physician-practices"
+);
+const leakageArticle = getPageContent("revenue-leakage-in-physician-practices");
+
 export const metadata: Metadata = {
-  title: "Healthcare Billing, Coding & RCM Blog",
+  title:
+    page?.title.replace(/\s*\|\s*PayerMD\s*$/i, "") ||
+    "Healthcare Billing, Coding & RCM Blog",
   description:
+    page?.description ||
     "Explore insights on medical billing, AI automation, coding compliance, and revenue cycle management from PayerMD.",
   alternates: { canonical: "/blog" },
 };
 
-const POSTS = [
-  {
-    slug: "/ai-in-medical-billing-how-intelligent-automation-is-reshaping-revenue-for-physician-practices",
-    tag: "AI & Automation",
-    title:
-      "AI in Medical Billing: How Intelligent Automation Is Reshaping Revenue for Physician Practices",
-    excerpt:
-      "Artificial intelligence is transforming claim scrubbing, denial prediction, and coding accuracy. Discover how modern physician practices pair AI workflows with human RCM oversight.",
-  },
-  {
-    slug: "/revenue-leakage-in-physician-practices",
-    tag: "Revenue Integrity",
-    title:
-      "Revenue Leakage in Physician Practices: How Hidden Billing Gaps Quietly Erode Collections",
-    excerpt:
-      "Learn where unworked denials, missed prior authorizations, and underpayments silently drain 5–12% of net practice revenue — and how to close every gap.",
-  },
-];
-
 export default function BlogPage() {
+  const blogPosts = [
+    {
+      slug: "/ai-in-medical-billing-how-intelligent-automation-is-reshaping-revenue-for-physician-practices",
+      tag: "AI & Automation",
+      title:
+        page?.sections[0]?.heading ||
+        aiArticle?.hero.h1 ||
+        "AI in Medical Billing: How Intelligent Automation Is Reshaping Revenue for Physician Practices",
+      excerpt:
+        page?.sections[0]?.paragraphs[0] ||
+        aiArticle?.hero.intro ||
+        "Artificial intelligence is transforming claim scrubbing, denial prediction, and coding accuracy.",
+    },
+    ...(leakageArticle
+      ? [
+          {
+            slug: "/revenue-leakage-in-physician-practices",
+            tag: "Revenue Integrity",
+            title: leakageArticle.hero.h1 || leakageArticle.title,
+            excerpt:
+              leakageArticle.hero.intro ||
+              leakageArticle.sections[0]?.paragraphs[0] ||
+              "How hidden billing gaps quietly erode collections and how to close every gap.",
+          },
+        ]
+      : []),
+  ];
+
   return (
     <>
       <PageHeroBanner
         badge="PayerMD Insights"
-        badgeIcon={<BookOpen className="w-3.5 h-3.5" />}
-        title="Healthcare Billing, Coding & RCM Blog"
-        description="Practical strategies on revenue cycle performance, payer compliance, and healthcare financial operations."
+        badgeIcon={<BookOpen className="w-3.5 h-3.5" aria-hidden="true" />}
+        title={page?.hero.h1 || "Blog"}
+        subtitle={page?.hero.subtitle || undefined}
+        description={
+          page?.hero.intro ||
+          "Practical strategies on revenue cycle performance, payer compliance, and healthcare financial operations."
+        }
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Blog" },
@@ -48,7 +71,7 @@ export default function BlogPage() {
       <section className="py-16 lg:py-24 bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {POSTS.map((post) => (
+            {blogPosts.map((post) => (
               <Link
                 key={post.slug}
                 href={post.slug}
@@ -67,7 +90,7 @@ export default function BlogPage() {
                 </div>
                 <div className="mt-6 pt-5 border-t border-mist inline-flex items-center gap-1.5 text-sm font-bold text-teal group-hover:text-cobalt">
                   <span>Read full article</span>
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                 </div>
               </Link>
             ))}
@@ -79,4 +102,3 @@ export default function BlogPage() {
     </>
   );
 }
-
