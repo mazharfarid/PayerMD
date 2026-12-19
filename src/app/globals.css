@@ -59,6 +59,41 @@
     linear-gradient(180deg, #ffffff 0%, #f4f8fb 100%);
 }
 
+/* CureMD-style Demo CTA Button (PayerMD teal color scheme) */
+.btn-demo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background-color: #00A3A6;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  padding: 12px 26px;
+  min-height: 42px;
+  box-shadow: 0 4px 14px rgba(0, 163, 166, 0.32);
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-demo:hover {
+  background-color: #008B94;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(0, 139, 148, 0.4);
+}
+
+.btn-demo:active {
+  transform: translateY(0);
+}
+
+.btn-demo-lg {
+  padding: 15px 32px;
+  font-size: 15px;
+  min-height: 50px;
+}
+
 @keyframes fadeUp {
   from {
     opacity: 0;
@@ -75,12 +110,43 @@
   animation: fadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+/* CureMD-style rotating logo preloader animations */
+@keyframes payermdLogoSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes payermdRingSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(-360deg);
+  }
+}
+
+.animate-logo-spin {
+  animation: payermdLogoSpin 1.35s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.animate-ring-spin {
+  animation: payermdRingSpin 1.8s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .animate-fade-up {
+  .animate-fade-up,
+  .animate-logo-spin,
+  .animate-ring-spin {
     animation: none;
   }
 }

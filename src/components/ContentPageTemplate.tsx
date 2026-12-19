@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, ChevronRight, ShieldCheck, HelpCircle } from "lucide-react";
+import { ArrowRight, CheckCircle2, ShieldCheck, HelpCircle } from "lucide-react";
 import type { PageContent } from "@/lib/content";
 import { BRAND } from "@/lib/content";
 import { PreFooterCta } from "./PreFooterCta";
+import { PageHeroBanner } from "./PageHeroBanner";
 
 const CATEGORY_META: Record<
   PageContent["category"],
@@ -86,70 +87,37 @@ export function ContentPageTemplate({ page }: { page: PageContent }) {
         />
       )}
 
-      {/* Inner Hero Band */}
-      <section className="hero-mesh border-b border-mist py-12 lg:py-18">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          {/* Breadcrumbs */}
-          <nav
-            aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-slate-body mb-6"
-          >
-            <Link href="/" className="hover:text-cobalt transition-colors">
-              Home
-            </Link>
-            {meta.parentHref !== "/" && (
-              <>
-                <ChevronRight className="w-3.5 h-3.5 text-slate-body/60" aria-hidden="true" />
-                <Link href={meta.parentHref} className="hover:text-cobalt transition-colors">
-                  {meta.parentLabel}
-                </Link>
-              </>
-            )}
-            <ChevronRight className="w-3.5 h-3.5 text-slate-body/60" aria-hidden="true" />
-            <span className="text-navy truncate max-w-[260px] sm:max-w-md">
-              {page.hero.h1 || page.title}
-            </span>
-          </nav>
-
-          <div className="max-w-4xl">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-mist text-xs font-bold uppercase tracking-wider text-teal mb-4">
-              <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
-              {meta.label}
-            </span>
-            <h1 className="text-[32px] sm:text-[42px] lg:text-[48px] font-bold text-navy leading-[1.15]">
-              {page.hero.h1 || page.title}
-            </h1>
-            {page.hero.subtitle && (
-              <p className="mt-4 text-lg sm:text-xl font-semibold text-cobalt leading-snug">
-                {page.hero.subtitle}
-              </p>
-            )}
-            {page.hero.intro && (
-              <p className="mt-4 text-base sm:text-[17px] text-slate-body leading-relaxed">
-                {page.hero.intro}
-              </p>
-            )}
-
-            {!isLegalOrArticle && (
-              <div className="mt-8 flex flex-wrap items-center gap-3.5">
-                <Link
-                  href="/schedule-a-demo"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-teal hover:bg-teal-deep text-white font-semibold text-sm sm:text-base shadow-sm transition-colors min-h-[48px]"
-                >
-                  <span>Request a Consultation</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </Link>
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-ice text-navy border border-mist hover:border-cobalt font-semibold text-sm sm:text-base transition-colors min-h-[48px]"
-                >
-                  <span>Talk to a Billing Manager</span>
-                </Link>
-              </div>
-            )}
-          </div>
-        </div>
-      </section>
+      {/* Full-Width CureMD-Style Inner Hero Banner (Text Overlaid Above Hero Image) */}
+      <PageHeroBanner
+        badge={meta.label}
+        badgeIcon={<ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />}
+        title={page.hero.h1 || page.title}
+        subtitle={page.hero.subtitle || undefined}
+        description={page.hero.intro || undefined}
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          ...(meta.parentHref !== "/"
+            ? [{ label: meta.parentLabel, href: meta.parentHref }]
+            : []),
+          { label: page.hero.h1 || page.title },
+        ]}
+        actions={
+          !isLegalOrArticle ? (
+            <>
+              <Link href="/schedule-a-demo" className="btn-demo btn-demo-lg">
+                <span>Request a Consultation</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/30 backdrop-blur-xs font-semibold text-sm sm:text-[15px] transition-colors min-h-[50px]"
+              >
+                <span>Talk to a Billing Manager</span>
+              </Link>
+            </>
+          ) : undefined
+        }
+      />
 
       {/* Main Content Sections */}
       {isLegalOrArticle ? (

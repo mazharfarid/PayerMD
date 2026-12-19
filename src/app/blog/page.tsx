@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BookOpen } from "lucide-react";
 import { PreFooterCta } from "@/components/PreFooterCta";
+import { PageHeroBanner } from "@/components/PageHeroBanner";
 
 export const metadata: Metadata = {
   title: "Healthcare Billing, Coding & RCM Blog",
@@ -32,22 +33,17 @@ const POSTS = [
 export default function BlogPage() {
   return (
     <>
-      <section className="hero-mesh border-b border-mist py-14 lg:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-mist text-xs font-bold uppercase tracking-wider text-teal mb-4">
-              <BookOpen className="w-3.5 h-3.5" />
-              PayerMD Insights
-            </span>
-            <h1 className="text-[34px] sm:text-[46px] font-bold text-navy leading-[1.15]">
-              Healthcare Billing, Coding &amp; RCM Blog
-            </h1>
-            <p className="mt-4 text-base sm:text-lg text-slate-body leading-relaxed">
-              Practical strategies on revenue cycle performance, payer compliance, and healthcare financial operations.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHeroBanner
+        badge="PayerMD Insights"
+        badgeIcon={<BookOpen className="w-3.5 h-3.5" />}
+        title="Healthcare Billing, Coding & RCM Blog"
+        description="Practical strategies on revenue cycle performance, payer compliance, and healthcare financial operations."
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Blog" },
+        ]}
+        compact
+      />
 
       <section className="py-16 lg:py-24 bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

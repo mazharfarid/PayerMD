@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { CheckCircle2, ShieldCheck, BarChart3, Zap, Lock } from "lucide-react";
 import { DemoForm } from "@/components/DemoForm";
 import { TestimonialsCarousel } from "@/components/TestimonialsCarousel";
@@ -36,19 +37,31 @@ const HIGHLIGHTS = [
 export default function ScheduleDemoPage() {
   return (
     <>
-      <section className="hero-mesh border-b border-mist py-14 lg:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="relative w-full overflow-hidden bg-navy-dark border-b border-navy/20 py-14 lg:py-20">
+        <Image
+          src="/images/hero-inner.jpg"
+          alt="PayerMD Revenue Cycle Management consultation"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center select-none opacity-35"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-r from-[#001B40]/95 via-[#002657]/90 to-[#002657]/75"
+          aria-hidden="true"
+        />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             {/* Left Pitch */}
             <div className="lg:col-span-6">
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-mist text-xs font-bold uppercase tracking-wider text-teal mb-4">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-xs text-xs font-bold uppercase tracking-wider text-aqua mb-4">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 Personalized RCM Walkthrough
               </span>
-              <h1 className="text-[34px] sm:text-[46px] font-bold text-navy leading-[1.15]">
+              <h1 className="text-[34px] sm:text-[46px] font-bold text-white leading-[1.15]">
                 See PayerMD in Action
               </h1>
-              <p className="mt-4 text-base sm:text-lg text-slate-body leading-relaxed">
+              <p className="mt-4 text-base sm:text-lg text-white/85 leading-relaxed">
                 Experience smarter medical billing, faster reimbursements, and seamless Revenue Cycle Management. Book a consultation with our U.S. billing specialists and get a complimentary billing health assessment.
               </p>
 
@@ -58,13 +71,13 @@ export default function ScheduleDemoPage() {
                   return (
                     <div
                       key={h.title}
-                      className="bg-white rounded-2xl border border-mist p-5 shadow-xs"
+                      className="bg-white/[0.07] backdrop-blur-xs rounded-2xl border border-white/15 p-5"
                     >
-                      <div className="w-10 h-10 rounded-xl bg-ice text-teal flex items-center justify-center mb-3">
+                      <div className="w-10 h-10 rounded-xl bg-white/10 text-aqua flex items-center justify-center mb-3">
                         <Icon className="w-5 h-5" aria-hidden="true" />
                       </div>
-                      <h2 className="text-base font-bold text-navy">{h.title}</h2>
-                      <p className="mt-1.5 text-xs text-slate-body leading-relaxed">
+                      <h2 className="text-base font-bold text-white">{h.title}</h2>
+                      <p className="mt-1.5 text-xs text-white/75 leading-relaxed">
                         {h.desc}
                       </p>
                     </div>

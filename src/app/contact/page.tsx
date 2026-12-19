@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Phone, Mail, MapPin, Clock, ShieldCheck } from "lucide-react";
 import { BRAND } from "@/lib/content";
 import { ContactForm } from "@/components/ContactForm";
+import { PageHeroBanner } from "@/components/PageHeroBanner";
 
 export const metadata: Metadata = {
   title: "Contact PayerMD | Medical Billing Support & Solutions",
@@ -13,22 +14,17 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <section className="hero-mesh border-b border-mist py-14 lg:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-mist text-xs font-bold uppercase tracking-wider text-teal mb-4">
-              <ShieldCheck className="w-3.5 h-3.5" />
-              Get in Touch
-            </span>
-            <h1 className="text-[34px] sm:text-[46px] font-bold text-navy leading-[1.15]">
-              Revenue Cycle Questions? We&rsquo;re Here to Help.
-            </h1>
-            <p className="mt-4 text-base sm:text-lg text-slate-body leading-relaxed">
-              Whether you’re exploring full-service RCM, troubleshooting claim denials, or looking for specialty billing support, our team responds within one business day.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHeroBanner
+        badge="Get in Touch"
+        badgeIcon={<ShieldCheck className="w-3.5 h-3.5" />}
+        title="Revenue Cycle Questions? We’re Here to Help."
+        description="Whether you’re exploring full-service RCM, troubleshooting claim denials, or looking for specialty billing support, our team responds within one business day."
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Contact" },
+        ]}
+        compact
+      />
 
       <section className="py-16 lg:py-24 bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

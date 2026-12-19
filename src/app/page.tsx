@@ -69,106 +69,103 @@ export default function HomePage() {
 
   return (
     <>
-      {/* 1. HERO SECTION (CureMD Split Layout) */}
-      <section className="hero-mesh relative border-b border-mist overflow-hidden">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-12 pb-16 lg:pt-20 lg:pb-24">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Left Column */}
-            <div className="lg:col-span-6 animate-fade-up">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-mist shadow-xs text-xs font-bold text-cobalt mb-6">
-                <span className="w-2 h-2 rounded-full bg-teal" />
-                <span>Technology-Enabled Medical Billing &amp; RCM</span>
-              </div>
+      {/* 1. FULL-BLEED CUREMD-STYLE HERO SECTION (Text Overlaid Above Full-Width Hero Image) */}
+      <section className="relative w-full min-h-[580px] lg:min-h-[660px] flex items-center overflow-hidden bg-navy-dark">
+        {/* Full-Width Edge-to-Edge Background Image */}
+        <Image
+          src="/images/hero-home-1.jpg"
+          alt="PayerMD healthcare physician and revenue cycle specialist collaborating in a modern U.S. medical practice"
+          fill
+          priority
+          fetchPriority="high"
+          sizes="100vw"
+          className="object-cover object-[72%_center] lg:object-center select-none"
+        />
 
-              <h1 className="text-[34px] sm:text-[44px] lg:text-[52px] font-bold text-navy leading-[1.15] tracking-tight">
-                Transforming Revenue Cycle Management &amp;{" "}
-                <span className="brand-gradient-text">Payer Solutions</span>
-              </h1>
+        {/* Directional Navy Gradient Scrim so left-aligned text pops crisply over image */}
+        <div
+          className="absolute inset-0 bg-gradient-to-r from-[#001B40]/95 via-[#002657]/80 to-transparent"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-t from-[#001B40]/60 via-transparent to-transparent lg:from-[#001B40]/35"
+          aria-hidden="true"
+        />
 
-              <p className="mt-5 text-[16px] sm:text-[17px] text-slate-body leading-[1.65] max-w-xl">
-                PayerMD strengthens U.S. healthcare practices with AI-assisted revenue cycle workflows, certified medical coding, proactive denial recovery, and real-time financial visibility —{" "}
-                <strong className="font-semibold text-navy">
-                  Simplifying Billing, Amplifying Revenue.
-                </strong>
-              </p>
-
-              {/* Primary & Secondary CTAs */}
-              <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
-                <Link
-                  href="/schedule-a-demo"
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-teal hover:bg-teal-deep text-white font-semibold text-base shadow-md shadow-teal/20 transition-all min-h-[52px]"
-                >
-                  <span>Request a Demo</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </Link>
-                <Link
-                  href="/solutions"
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-white hover:bg-ice text-navy border border-mist hover:border-cobalt font-semibold text-base transition-all min-h-[52px]"
-                >
-                  <span>Explore Solutions</span>
-                </Link>
-              </div>
-
-              {/* Trust Badges */}
-              <div className="mt-9 pt-7 border-t border-mist/80 grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-lg bg-white border border-mist flex items-center justify-center text-teal shrink-0">
-                    <ShieldCheck className="w-5 h-5" aria-hidden="true" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-bold text-navy">HIPAA Compliant</div>
-                    <div className="text-[11px] text-slate-body">End-to-end PHI security</div>
-                  </div>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-lg bg-white border border-mist flex items-center justify-center text-cobalt shrink-0">
-                    <Lock className="w-5 h-5" aria-hidden="true" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-bold text-navy">SOC 2 Aligned</div>
-                    <div className="text-[11px] text-slate-body">Audited billing controls</div>
-                  </div>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-lg bg-white border border-mist flex items-center justify-center text-teal shrink-0">
-                    <CheckCircle2 className="w-5 h-5" aria-hidden="true" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-bold text-navy">99.2% Accuracy</div>
-                    <div className="text-[11px] text-slate-body">First-pass claim acceptance</div>
-                  </div>
-                </div>
-              </div>
+        {/* Overlaid Hero Text Content */}
+        <div className="relative z-10 mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
+          <div className="max-w-2xl animate-fade-up">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-xs text-xs font-bold tracking-wide text-aqua mb-6">
+              <span className="w-2 h-2 rounded-full bg-aqua" />
+              <span>Technology-Enabled Medical Billing &amp; RCM</span>
             </div>
 
-            {/* Right Column: Hero Visual (Prioritized LCP) */}
-            <div className="lg:col-span-6">
-              <div className="relative rounded-2xl overflow-hidden border border-mist shadow-2xl shadow-navy/10 bg-white">
-                <Image
-                  src="/images/hero-visual.jpg"
-                  alt="PayerMD Revenue Cycle Management dashboard showing 99.2% first-pass claim acceptance, real-time eligibility, and denial management analytics"
-                  width={1408}
-                  height={768}
-                  priority
-                  fetchPriority="high"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="w-full h-auto object-cover block"
-                />
+            <h1 className="text-[36px] sm:text-[46px] lg:text-[54px] font-bold text-white leading-[1.12] tracking-tight">
+              Transforming Revenue Cycle Management &amp;{" "}
+              <span className="text-aqua">Payer Solutions</span>
+            </h1>
+
+            <p className="mt-5 text-[16px] sm:text-[18px] text-white/85 leading-[1.65] max-w-xl">
+              PayerMD empowers U.S. healthcare practices with AI-assisted revenue cycle workflows, certified medical coding, proactive denial recovery, and real-time financial visibility —{" "}
+              <strong className="font-semibold text-white">
+                Simplifying Billing, Amplifying Revenue.
+              </strong>
+            </p>
+
+            {/* Primary & Secondary CureMD-Style Pill CTAs */}
+            <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+              <Link href="/schedule-a-demo" className="btn-demo btn-demo-lg">
+                <span>Request a Demo</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/solutions"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/30 backdrop-blur-xs font-semibold text-[15px] transition-all min-h-[50px]"
+              >
+                <span>Explore Solutions</span>
+              </Link>
+            </div>
+
+            {/* Trust Badges Strip Overlaid Inside Hero */}
+            <div className="mt-10 pt-7 border-t border-white/15 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-xl">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center text-aqua shrink-0">
+                  <ShieldCheck className="w-5 h-5" aria-hidden="true" />
+                </div>
+                <div>
+                  <div className="text-xs font-bold text-white">HIPAA Compliant</div>
+                  <div className="text-[11px] text-white/70">End-to-end PHI security</div>
+                </div>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center text-aqua shrink-0">
+                  <Lock className="w-5 h-5" aria-hidden="true" />
+                </div>
+                <div>
+                  <div className="text-xs font-bold text-white">SOC 2 Aligned</div>
+                  <div className="text-[11px] text-white/70">Audited billing controls</div>
+                </div>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center text-aqua shrink-0">
+                  <CheckCircle2 className="w-5 h-5" aria-hidden="true" />
+                </div>
+                <div>
+                  <div className="text-xs font-bold text-white">99.2% Accuracy</div>
+                  <div className="text-[11px] text-white/70">First-pass claim acceptance</div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. KEY METRICS BAND (#F4F8FB Ice Tint) */}
+      {/* 2. KEY METRICS & EHR INTEGRATIONS BAND (#F4F8FB Ice Tint) */}
       <section className="bg-ice border-b border-mist py-12 lg:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+          <div className="bg-white rounded-2xl border border-mist shadow-sm grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-mist">
             {METRICS.map((m) => (
-              <div
-                key={m.label}
-                className="bg-white rounded-2xl border border-mist p-6 text-center shadow-xs"
-              >
+              <div key={m.label} className="p-6 lg:p-7 text-center">
                 <div className="text-3xl sm:text-4xl font-extrabold text-teal tracking-tight">
                   {m.value}
                 </div>
@@ -217,8 +214,12 @@ export default function HomePage() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="group bg-white rounded-2xl border border-mist p-7 hover:border-teal/60 hover:shadow-lg hover:shadow-navy/5 transition-all flex flex-col justify-between"
+                className="group relative bg-white rounded-2xl border border-mist p-7 hover:border-teal/60 hover:shadow-xl hover:shadow-navy/5 hover:-translate-y-0.5 transition-all flex flex-col justify-between overflow-hidden"
               >
+                <span
+                  className="absolute top-0 left-0 right-0 h-1 bg-transparent group-hover:bg-teal transition-colors"
+                  aria-hidden="true"
+                />
                 <div>
                   <div className="flex items-center justify-between mb-5">
                     <div className="w-12 h-12 rounded-xl bg-ice border border-mist flex items-center justify-center text-cobalt group-hover:bg-teal group-hover:text-white group-hover:border-teal transition-colors">
@@ -338,7 +339,7 @@ export default function HomePage() {
               <div className="mt-7">
                 <Link
                   href="/denial-ar-recovery"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-navy hover:bg-navy-dark text-white text-sm font-semibold transition-colors min-h-[44px]"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-navy hover:bg-navy-dark text-white text-sm font-semibold transition-colors min-h-[44px]"
                 >
                   <span>See Denial &amp; A/R Recovery</span>
                   <ArrowRight className="w-4 h-4" />
@@ -350,7 +351,7 @@ export default function HomePage() {
               {WORKFLOW_STEPS.map((w) => (
                 <div
                   key={w.step}
-                  className="bg-white rounded-2xl border border-mist p-6 shadow-xs hover:border-teal/50 transition-colors"
+                  className="bg-white rounded-2xl border border-mist p-6 shadow-xs hover:border-teal/50 hover:shadow-md transition-all"
                 >
                   <span className="inline-flex items-center justify-center w-9 h-9 rounded-lg brand-gradient text-white text-xs font-extrabold mb-4">
                     {w.step}
@@ -460,4 +461,3 @@ export default function HomePage() {
     </>
   );
 }
-

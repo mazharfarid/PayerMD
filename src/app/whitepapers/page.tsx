@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, FileText } from "lucide-react";
 import { PreFooterCta } from "@/components/PreFooterCta";
+import { PageHeroBanner } from "@/components/PageHeroBanner";
 
 export const metadata: Metadata = {
   title: "Healthcare Billing & RCM Whitepapers",
@@ -40,22 +41,17 @@ const WHITEPAPERS = [
 export default function WhitepapersPage() {
   return (
     <>
-      <section className="hero-mesh border-b border-mist py-14 lg:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-mist text-xs font-bold uppercase tracking-wider text-teal mb-4">
-              <FileText className="w-3.5 h-3.5" />
-              Research &amp; Whitepapers
-            </span>
-            <h1 className="text-[34px] sm:text-[46px] font-bold text-navy leading-[1.15]">
-              Healthcare Billing &amp; RCM Whitepapers
-            </h1>
-            <p className="mt-4 text-base sm:text-lg text-slate-body leading-relaxed">
-              In-depth research and executive briefings designed to support informed revenue cycle decisions for U.S. medical practices.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHeroBanner
+        badge="Research & Whitepapers"
+        badgeIcon={<FileText className="w-3.5 h-3.5" />}
+        title="Healthcare Billing & RCM Whitepapers"
+        description="In-depth research and executive briefings designed to support informed revenue cycle decisions for U.S. medical practices."
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Whitepapers" },
+        ]}
+        compact
+      />
 
       <section className="py-16 lg:py-24 bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

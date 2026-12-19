@@ -4,6 +4,7 @@ import { ArrowRight, ShieldCheck } from "lucide-react";
 import { SOLUTIONS_MENU } from "@/data/navigation";
 import { DynamicIcon } from "@/components/IconMap";
 import { PreFooterCta } from "@/components/PreFooterCta";
+import { PageHeroBanner } from "@/components/PageHeroBanner";
 
 export const metadata: Metadata = {
   title: "Medical Billing Solutions for U.S. Healthcare Practices",
@@ -15,22 +16,22 @@ export const metadata: Metadata = {
 export default function SolutionsPage() {
   return (
     <>
-      <section className="hero-mesh border-b border-mist py-14 lg:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-mist text-xs font-bold uppercase tracking-wider text-teal mb-4">
-              <ShieldCheck className="w-3.5 h-3.5" />
-              Complete RCM Suite
-            </span>
-            <h1 className="text-[34px] sm:text-[46px] font-bold text-navy leading-[1.15]">
-              Medical Billing &amp; Revenue Cycle Solutions Built for Speed and Accuracy
-            </h1>
-            <p className="mt-4 text-base sm:text-lg text-slate-body leading-relaxed">
-              Choose full-service end-to-end Revenue Cycle Management or modular billing support tailored to your practice’s EHR, specialty, and payer mix.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHeroBanner
+        badge="Complete RCM Suite"
+        badgeIcon={<ShieldCheck className="w-3.5 h-3.5" />}
+        title="Medical Billing & Revenue Cycle Solutions Built for Speed and Accuracy"
+        description="Choose full-service end-to-end Revenue Cycle Management or modular billing support tailored to your practice’s EHR, specialty, and payer mix."
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Solutions" },
+        ]}
+        actions={
+          <Link href="/schedule-a-demo" className="btn-demo btn-demo-lg">
+            <span>Request a Demo</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        }
+      />
 
       <section className="py-16 lg:py-24 bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-16">

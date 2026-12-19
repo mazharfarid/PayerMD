@@ -39,14 +39,14 @@ export function PreFooterCta({
           <div className="flex flex-col sm:flex-row lg:flex-col gap-3 w-full lg:w-auto shrink-0">
             <Link
               href="/schedule-a-demo"
-              className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-teal hover:bg-teal-deep text-white font-semibold text-base shadow-lg transition-colors min-h-[52px]"
+              className="btn-demo btn-demo-lg"
             >
               <span>Request a Demo</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
             <a
               href={BRAND.phoneHref}
-              className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-base transition-colors min-h-[52px]"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/25 text-white font-semibold text-[15px] transition-colors min-h-[50px]"
             >
               <Phone className="w-4 h-4 text-aqua" aria-hidden="true" />
               <span>{BRAND.phone}</span>
