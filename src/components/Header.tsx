@@ -79,7 +79,7 @@ export function Header() {
           : "bg-white border-mist/80"
           }`}
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-1.5 flex items-center justify-between gap-4">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-[68px] lg:h-[85px] flex items-center lg:items-stretch justify-between gap-4">
           {/* Logo (Left, vertically centered — balanced inside compact CureMD header) */}
           <Link
             href="/"
@@ -89,17 +89,17 @@ export function Header() {
             <Image
               src="/images/logo.png"
               alt="PayerMD Healthcare Logo"
-              width={220}
-              height={56}
+              width={280}
+              height={70}
               priority
-              className="h-[46px] sm:h-[52px] lg:h-[56px] w-auto object-contain"
+              className="h-[54px] lg:h-[70px] w-auto object-contain"
             />
           </Link>
 
           {/* Desktop Right Side: Compact Top Utility Row (Support • Sales + Phone) + 4 Nav Buttons & Request Demo */}
-          <div className="hidden lg:flex flex-col items-end justify-center gap-0.5 ml-auto">
+          <div className="hidden lg:flex flex-col items-end justify-between pt-[8px] pb-[10px] ml-auto">
             {/* Top Utility Links — Light/Regular 13px (NOT bold), exact CureMD spacing */}
-            <div className="flex items-center text-[13px] font-normal text-[#222222] leading-tight">
+            <div className="flex items-center h-[18px] text-[14px] font-normal text-[#222222] leading-none">
               <Link
                 href="/contact"
                 className="font-normal underline decoration-1 underline-offset-[3px] hover:text-cobalt transition-colors px-0.5"
@@ -124,10 +124,10 @@ export function Header() {
             </div>
 
             {/* Bottom Main Nav Row (Exactly 4 Buttons: Solutions, Specialties, Company, Resources) + Request Demo */}
-            <div className="flex items-center gap-4 xl:gap-6">
+            <div className="flex items-center h-[37px]">
               <nav
                 aria-label="Primary navigation"
-                className="flex items-center gap-4 xl:gap-6"
+                className="flex items-center gap-6 xl:gap-8"
               >
                 {(
                   [
@@ -169,7 +169,7 @@ export function Header() {
               </nav>
 
               {/* Compact CureMD-exact Request Demo Button */}
-              <div className="pl-1">
+              <div className="pl-9 flex items-center">
                 <Link href="/schedule-a-demo" className="btn-demo">
                   <span>Request Demo</span>
                 </Link>
