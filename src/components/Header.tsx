@@ -79,8 +79,8 @@ export function Header() {
           : "bg-white border-mist/80"
           }`}
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-2 lg:py-2.5 flex items-center justify-between gap-4">
-          {/* Logo (Left, vertically centered — exact CureMD prominent logo scale) */}
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-1.5 flex items-center justify-between gap-4">
+          {/* Logo (Left, vertically centered — balanced inside compact CureMD header) */}
           <Link
             href="/"
             className="flex items-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt rounded-md"
@@ -89,35 +89,35 @@ export function Header() {
             <Image
               src="/images/logo.png"
               alt="PayerMD Healthcare Logo"
-              width={280}
-              height={74}
+              width={220}
+              height={56}
               priority
-              className="h-[56px] sm:h-[66px] lg:h-[74px] w-auto object-contain"
+              className="h-[46px] sm:h-[52px] lg:h-[56px] w-auto object-contain"
             />
           </Link>
 
-          {/* Desktop Right Side: Top Utility Row (Support • Sales + Phone) + 4 Nav Buttons & Request Demo */}
-          <div className="hidden lg:flex flex-col items-end justify-center gap-1 ml-auto">
-            {/* Top Utility Links — Exact CureMD 15px light/regular style & tight spacing */}
-            <div className="flex items-center text-[15px] font-normal text-[#1f2937] leading-snug mb-1">
+          {/* Desktop Right Side: Compact Top Utility Row (Support • Sales + Phone) + 4 Nav Buttons & Request Demo */}
+          <div className="hidden lg:flex flex-col items-end justify-center gap-0.5 ml-auto">
+            {/* Top Utility Links — Light/Regular 13px (NOT bold), exact CureMD spacing */}
+            <div className="flex items-center text-[13px] font-normal text-[#222222] leading-tight">
               <Link
                 href="/contact"
-                className="underline decoration-1 underline-offset-[4px] hover:text-cobalt transition-colors py-0.5 px-1"
+                className="font-normal underline decoration-1 underline-offset-[3px] hover:text-cobalt transition-colors px-0.5"
               >
                 Support
               </Link>
-              <span className="mx-2 text-[10px] text-[#1f2937]/80 select-none" aria-hidden="true">
+              <span className="mx-2 text-[9px] text-[#222222]/80 select-none" aria-hidden="true">
                 &bull;
               </span>
               <Link
                 href="/schedule-a-demo"
-                className="underline decoration-1 underline-offset-[4px] hover:text-cobalt transition-colors py-0.5 px-1"
+                className="font-normal underline decoration-1 underline-offset-[3px] hover:text-cobalt transition-colors px-0.5"
               >
                 Sales
               </Link>
               <a
                 href="tel:+18338347233"
-                className="font-normal text-[#1f2937] hover:text-cobalt transition-colors py-0.5 pl-1.5"
+                className="font-normal text-[#222222] hover:text-cobalt transition-colors pl-1.5"
               >
                 +1 (833) 834-7233
               </a>
@@ -146,20 +146,20 @@ export function Header() {
                       aria-haspopup="true"
                       onMouseEnter={() => setOpenMenu(key)}
                       onClick={() => setOpenMenu(isOpen ? null : key)}
-                      className={`relative inline-flex items-center gap-1.5 px-1.5 py-2.5 text-[16px] font-normal transition-colors cursor-pointer min-h-[44px] ${isOpen
+                      className={`relative inline-flex items-center gap-1 px-1 py-1.5 text-[15px] font-normal transition-colors cursor-pointer ${isOpen
                         ? "text-cobalt"
                         : "text-[#111827] hover:text-cobalt"
                         }`}
                     >
                       <span>{label}</span>
                       <ChevronDown
-                        className={`w-4 h-4 stroke-[1.5] transition-transform duration-200 ${isOpen ? "rotate-180 text-teal" : "text-[#111827]/75"
+                        className={`w-3.5 h-3.5 stroke-[1.5] transition-transform duration-200 ${isOpen ? "rotate-180 text-teal" : "text-[#111827]/75"
                           }`}
                         aria-hidden="true"
                       />
                       {isOpen && (
                         <span
-                          className="absolute inset-x-1 bottom-0.5 h-[2px] rounded-full bg-teal"
+                          className="absolute inset-x-1 bottom-0 h-[2px] rounded-full bg-teal"
                           aria-hidden="true"
                         />
                       )}
@@ -168,8 +168,8 @@ export function Header() {
                 })}
               </nav>
 
-              {/* Square Request Demo Button — Exact CureMD size, no visible border, tight subtle shine */}
-              <div className="pl-2">
+              {/* Compact CureMD-exact Request Demo Button */}
+              <div className="pl-1">
                 <Link href="/schedule-a-demo" className="btn-demo">
                   <span>Request Demo</span>
                 </Link>
