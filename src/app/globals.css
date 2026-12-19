@@ -59,19 +59,19 @@
     linear-gradient(180deg, #ffffff 0%, #f4f8fb 100%);
 }
 
-/* CureMD-style Square Request Demo Button — No visible border, tight subtle outer shine */
+/* CureMD-style Square Request Demo Button — Exact wider/taller size, no hard border, rich wide outer glow */
 @keyframes demoBorderShine {
   0%,
   100% {
     box-shadow:
-      0 0 5px 1px rgba(0, 163, 166, 0.30),
-      0 1px 3px rgba(0, 94, 98, 0.16);
+      0 0 18px 4px rgba(0, 163, 166, 0.50),
+      0 0 36px 8px rgba(20, 196, 192, 0.28);
   }
 
   50% {
     box-shadow:
-      0 0 8px 2px rgba(20, 196, 192, 0.42),
-      0 2px 5px rgba(0, 94, 98, 0.20);
+      0 0 26px 6px rgba(20, 196, 192, 0.72),
+      0 0 48px 12px rgba(20, 196, 192, 0.40);
   }
 }
 
@@ -81,18 +81,18 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 6px;
+  border-radius: 8px;
   background-color: #00767A;
   color: #ffffff;
   font-weight: 500;
   font-size: 16px;
   line-height: 1;
-  letter-spacing: 0.005em;
-  padding: 0 28px;
-  min-width: 152px;
-  height: 48px;
+  letter-spacing: 0.01em;
+  padding: 0 34px;
+  min-width: 176px;
+  height: 54px;
   border: none;
-  animation: demoBorderShine 2.8s ease-in-out infinite;
+  animation: demoBorderShine 2.6s ease-in-out infinite;
   transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -100,8 +100,8 @@
   background-color: #005E62;
   transform: translateY(-1px);
   box-shadow:
-    0 0 10px 2px rgba(20, 196, 192, 0.48),
-    0 3px 8px rgba(0, 94, 98, 0.24);
+    0 0 28px 7px rgba(20, 196, 192, 0.78),
+    0 0 52px 14px rgba(20, 196, 192, 0.44);
 }
 
 .btn-demo:active {
@@ -109,9 +109,10 @@
 }
 
 .btn-demo-lg {
-  padding: 0 32px;
+  padding: 0 36px;
+  min-width: 184px;
   font-size: 16px;
-  height: 50px;
+  height: 54px;
 }
 
 @keyframes fadeUp {
