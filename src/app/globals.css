@@ -59,19 +59,24 @@
     linear-gradient(180deg, #ffffff 0%, #f4f8fb 100%);
 }
 
-/* CureMD-style Square Request Demo Button — Exact wider/taller size, no hard border, rich wide outer glow */
-@keyframes demoBorderShine {
-  0%,
-  100% {
+/* CureMD-style Request Demo Button — Exact proportions, no hard border, luminous expanding outshine halo */
+@keyframes demoOutshine {
+  0% {
     box-shadow:
-      0 0 18px 4px rgba(0, 163, 166, 0.50),
-      0 0 36px 8px rgba(20, 196, 192, 0.28);
+      0 0 0 0 rgba(20, 196, 192, 0.78),
+      0 0 16px 3px rgba(20, 196, 192, 0.55);
   }
 
-  50% {
+  70% {
     box-shadow:
-      0 0 26px 6px rgba(20, 196, 192, 0.72),
-      0 0 48px 12px rgba(20, 196, 192, 0.40);
+      0 0 0 16px rgba(20, 196, 192, 0),
+      0 0 24px 6px rgba(20, 196, 192, 0.35);
+  }
+
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(20, 196, 192, 0),
+      0 0 16px 3px rgba(20, 196, 192, 0.55);
   }
 }
 
@@ -81,18 +86,18 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 8px;
+  border-radius: 6px;
   background-color: #00767A;
   color: #ffffff;
-  font-weight: 500;
+  font-weight: 400;
   font-size: 16px;
   line-height: 1;
   letter-spacing: 0.01em;
-  padding: 0 34px;
-  min-width: 176px;
-  height: 54px;
+  padding: 0 26px;
+  min-width: 162px;
+  height: 46px;
   border: none;
-  animation: demoBorderShine 2.6s ease-in-out infinite;
+  animation: demoOutshine 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
   transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -100,8 +105,8 @@
   background-color: #005E62;
   transform: translateY(-1px);
   box-shadow:
-    0 0 28px 7px rgba(20, 196, 192, 0.78),
-    0 0 52px 14px rgba(20, 196, 192, 0.44);
+    0 0 0 6px rgba(20, 196, 192, 0.28),
+    0 0 24px 6px rgba(20, 196, 192, 0.65);
 }
 
 .btn-demo:active {
@@ -109,10 +114,10 @@
 }
 
 .btn-demo-lg {
-  padding: 0 36px;
-  min-width: 184px;
+  padding: 0 30px;
+  min-width: 172px;
   font-size: 16px;
-  height: 54px;
+  height: 50px;
 }
 
 @keyframes fadeUp {

@@ -75,24 +75,24 @@ export function Header() {
       {/* Exact CureMD White Header: Logo Left, Stacked Utility + Nav & Square Shining Demo Button Right */}
       <div
         className={`backdrop-blur-md transition-all duration-200 border-b ${scrolled
-            ? "bg-white/98 border-mist shadow-md shadow-navy/8"
-            : "bg-white border-mist/80"
+          ? "bg-white/98 border-mist shadow-md shadow-navy/8"
+          : "bg-white border-mist/80"
           }`}
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-2.5 lg:py-3 flex items-center justify-between gap-4">
-          {/* Logo (Left, vertically centered) */}
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-2 lg:py-2.5 flex items-center justify-between gap-4">
+          {/* Logo (Left, vertically centered — exact CureMD prominent logo scale) */}
           <Link
             href="/"
-            className="flex items-center shrink-0 py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt rounded-md"
+            className="flex items-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt rounded-md"
             aria-label="PayerMD Home"
           >
             <Image
               src="/images/logo.png"
               alt="PayerMD Healthcare Logo"
-              width={196}
-              height={48}
+              width={280}
+              height={74}
               priority
-              className="h-10 sm:h-12 w-auto object-contain"
+              className="h-[56px] sm:h-[66px] lg:h-[74px] w-auto object-contain"
             />
           </Link>
 
@@ -147,8 +147,8 @@ export function Header() {
                       onMouseEnter={() => setOpenMenu(key)}
                       onClick={() => setOpenMenu(isOpen ? null : key)}
                       className={`relative inline-flex items-center gap-1.5 px-1.5 py-2.5 text-[16px] font-normal transition-colors cursor-pointer min-h-[44px] ${isOpen
-                          ? "text-cobalt"
-                          : "text-[#111827] hover:text-cobalt"
+                        ? "text-cobalt"
+                        : "text-[#111827] hover:text-cobalt"
                         }`}
                     >
                       <span>{label}</span>

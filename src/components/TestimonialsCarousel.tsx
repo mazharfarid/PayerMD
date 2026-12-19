@@ -3,49 +3,70 @@
 import { useState } from "react";
 import { ChevronLeft, ChevronRight, Quote, Star } from "lucide-react";
 
-const TESTIMONIALS = [
+export interface TestimonialItem {
+  quote: string;
+  author?: string;
+  practice?: string;
+}
+
+const DEFAULT_TESTIMONIALS: TestimonialItem[] = [
   {
     quote:
-      "Mental health billing is complex, but PayerMD made it simple. Their understanding of behavioral health codes and insurance authorization workflows drastically reduced our claim rejections.",
-    author: "Clinical Director",
-    practice: "Multi-Provider Behavioral Health Group",
-    metric: "42% fewer denials",
+      "Mental health billing is complex, but PayerMD made it simple. Their understanding of behavioral health codes and insurance requirements has drastically reduced my claim rejections. I can now focus entirely on patient care while they handle the rest.",
+    author: "Partner Provider",
+    practice: "Behavioral Health Practice",
   },
   {
     quote:
-      "Before working with PayerMD, I was constantly frustrated with delayed payments. Their expertise in specialty coding and proactive payer follow-up turned our cash flow around within 60 days.",
-    author: "Managing Physician, MD",
-    practice: "Independent Specialty Practice",
-    metric: "99.3% clean claim rate",
+      "Before working with PayerMD, I was constantly frustrated with delayed payments. Their expertise in mental health billing has not only improved my cash flow but also given me peace of mind. They truly understand the unique needs of our field.",
+    author: "Partner Physician",
+    practice: "Specialty Medical Practice",
   },
   {
     quote:
-      "PayerMD is the best billing company I’ve worked with in my 15 years of practice. Their transparency, weekly KPI reports, and dedicated billing manager give us complete peace of mind.",
+      "As a therapist, I needed a billing partner who understood the nuances of therapy session coding and insurance authorizations. PayerMD exceeded my expectations—accurate billing, prompt submissions, and detailed reporting every month.",
     author: "Practice Owner",
-    practice: "Outpatient Therapy & Psychiatry Clinic",
-    metric: "31% faster A/R",
+    practice: "Outpatient Therapy Practice",
   },
   {
     quote:
-      "From pre-authorizations to secondary claims and patient statements, PayerMD handles everything seamlessly. They’ve helped us minimize denials and recover aging balances we thought were lost.",
+      "PayerMD is the best billing company I’ve worked with in my 15 years of practice. Their behavioral health billing expertise is unmatched, and their follow-up on claims is incredibly thorough. My revenue has increased, and my stress has decreased.",
+    author: "Managing Physician",
+    practice: "Independent Medical Practice",
+  },
+  {
+    quote:
+      "From pre-authorizations to secondary claims, PayerMD handles everything seamlessly. They’ve helped me minimize denials and get paid faster, which is vital for running a small mental health practice. I recommend them to every provider I know.",
     author: "Practice Administrator",
-    practice: "Regional Multi-Location Clinic",
-    metric: "+24% net collections",
+    practice: "Multi-Provider Practice",
   },
 ];
 
-export function TestimonialsCarousel() {
+export function TestimonialsCarousel({
+  quotes,
+}: {
+  quotes?: string[];
+}) {
+  const items: TestimonialItem[] =
+    quotes && quotes.length > 0
+      ? quotes.map((q, idx) => ({
+          quote: q.replace(/^["“]|["”]$/g, ""),
+          author: `Partner Practice #${idx + 1}`,
+          practice: "Verified U.S. Healthcare Client",
+        }))
+      : DEFAULT_TESTIMONIALS;
+
   const [startIndex, setStartIndex] = useState(0);
 
   const prev = () =>
-    setStartIndex((i) => (i === 0 ? TESTIMONIALS.length - 1 : i - 1));
+    setStartIndex((i) => (i === 0 ? items.length - 1 : i - 1));
   const next = () =>
-    setStartIndex((i) => (i === TESTIMONIALS.length - 1 ? 0 : i + 1));
+    setStartIndex((i) => (i === items.length - 1 ? 0 : i + 1));
 
   const visible = [
-    TESTIMONIALS[startIndex % TESTIMONIALS.length],
-    TESTIMONIALS[(startIndex + 1) % TESTIMONIALS.length],
-    TESTIMONIALS[(startIndex + 2) % TESTIMONIALS.length],
+    items[startIndex % items.length],
+    items[(startIndex + 1) % items.length],
+    items[(startIndex + 2) % items.length],
   ];
 
   return (
@@ -53,19 +74,24 @@ export function TestimonialsCarousel() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {visible.map((item, idx) => (
           <article
-            key={`${item.author}-${idx}`}
+            key={`${startIndex}-${idx}`}
             className="bg-white rounded-2xl border border-mist p-7 shadow-sm flex flex-col justify-between"
           >
             <div>
               <div className="flex items-center justify-between mb-5">
-                <div role="img" className="flex items-center gap-0.5 text-teal" aria-label="5 out of 5 stars">
+                <div
+                  role="img"
+                  className="flex items-center gap-0.5 text-teal"
+                  aria-label="5 out of 5 stars"
+                >
                   {Array.from({ length: 5 }).map((_, s) => (
-                    <Star key={s} className="w-4 h-4 fill-teal text-teal" aria-hidden="true" />
+                    <Star
+                      key={s}
+                      className="w-4 h-4 fill-teal text-teal"
+                      aria-hidden="true"
+                    />
                   ))}
                 </div>
-                <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-ice text-cobalt border border-mist">
-                  {item.metric}
-                </span>
               </div>
               <Quote className="w-7 h-7 text-aqua/60 mb-3" aria-hidden="true" />
               <p className="text-[15px] text-slate-body leading-relaxed">
@@ -88,10 +114,10 @@ export function TestimonialsCarousel() {
           aria-label="Previous testimonial"
           className="w-11 h-11 rounded-full border border-mist bg-white text-navy hover:border-cobalt hover:text-cobalt flex items-center justify-center transition-colors cursor-pointer"
         >
-          <ChevronLeft className="w-5 h-5" />
+          <ChevronLeft className="w-5 h-5" aria-hidden="true" />
         </button>
         <div className="flex items-center gap-1">
-          {TESTIMONIALS.map((_, i) => (
+          {items.map((_, i) => (
             <button
               key={i}
               type="button"
@@ -113,10 +139,9 @@ export function TestimonialsCarousel() {
           aria-label="Next testimonial"
           className="w-11 h-11 rounded-full border border-mist bg-white text-navy hover:border-cobalt hover:text-cobalt flex items-center justify-center transition-colors cursor-pointer"
         >
-          <ChevronRight className="w-5 h-5" />
+          <ChevronRight className="w-5 h-5" aria-hidden="true" />
         </button>
       </div>
     </div>
   );
 }
-

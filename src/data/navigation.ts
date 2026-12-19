@@ -16,7 +16,7 @@ export const SOLUTIONS_MENU: MegaMenuGroup[] = [
     label: "Front-End & Access",
     items: [
       {
-        title: "Benefits & Eligibility Verification",
+        title: "Appointment Scheduling & Benefits Verification",
         href: "/patient-benefits-eligibility",
         description: "Verify coverage, copays, and active benefits before every visit.",
         icon: "ShieldCheck",
@@ -52,7 +52,7 @@ export const SOLUTIONS_MENU: MegaMenuGroup[] = [
         icon: "FileSpreadsheet",
       },
       {
-        title: "Denials Management & A/R",
+        title: "Denial Management & AR Recovery",
         href: "/denial-ar-recovery",
         description: "Root-cause denial resolution, payer appeals, and aging A/R recovery.",
         icon: "TrendingUp",
@@ -75,7 +75,7 @@ export const SOLUTIONS_MENU: MegaMenuGroup[] = [
         icon: "BarChart3",
       },
       {
-        title: "Specialty Billing Programs",
+        title: "Specialty Billing Services",
         href: "/specialty-billing-programs",
         description: "Dedicated coding and payer-policy teams built for complex specialties.",
         icon: "Stethoscope",
