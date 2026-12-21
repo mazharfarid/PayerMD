@@ -84,22 +84,22 @@ export function SpecialtyTabs() {
           <Link
             key={item.href}
             href={item.href}
-            className="group bg-white rounded-2xl border border-mist p-5 hover:border-teal/60 hover:shadow-md transition-all flex flex-col justify-between"
+            className="group bg-white rounded-2xl border border-mist p-6 hover:border-teal/60 hover:shadow-md transition-all flex flex-col items-center justify-between text-center"
           >
-            <div>
-              <div className="w-11 h-11 rounded-xl bg-ice border border-mist flex items-center justify-center text-cobalt group-hover:bg-teal group-hover:text-white group-hover:border-teal transition-colors mb-4">
-                <DynamicIcon name={item.icon} className="w-5 h-5" />
+            <div className="flex flex-col items-center">
+              <div className="w-12 h-12 rounded-xl bg-ice border border-mist flex items-center justify-center text-cobalt group-hover:bg-teal group-hover:text-white group-hover:border-teal transition-colors mb-4">
+                <DynamicIcon name={item.icon} className="w-6 h-6" />
               </div>
               <h3 className="text-[17px] font-semibold text-navy group-hover:text-cobalt transition-colors">
                 {item.title}
               </h3>
-              <p className="text-sm text-slate-body mt-1.5 leading-relaxed">
+              <p className="text-sm text-slate-body mt-2 leading-relaxed">
                 {item.description}
               </p>
             </div>
-            <div className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-teal group-hover:text-cobalt">
+            <div className="mt-4 inline-flex items-center justify-center gap-1 text-xs font-semibold text-teal group-hover:text-cobalt">
               <span>Explore workflow</span>
-              <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+              <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </div>
           </Link>
         ))}

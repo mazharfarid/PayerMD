@@ -425,9 +425,8 @@ export function Header() {
                   >
                     <span>{section.label}</span>
                     <ChevronDown
-                      className={`w-4 h-4 stroke-[1.5] transition-transform duration-200 ${
-                        isOpen ? "rotate-180 text-teal" : "text-[#111827]/75"
-                      }`}
+                      className={`w-4 h-4 stroke-[1.5] transition-transform duration-200 ${isOpen ? "rotate-180 text-teal" : "text-[#111827]/75"
+                        }`}
                       aria-hidden="true"
                     />
                   </button>

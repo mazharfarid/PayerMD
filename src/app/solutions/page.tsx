@@ -48,8 +48,8 @@ export default function SolutionsPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-16">
           {SOLUTIONS_MENU.map((group) => (
             <div key={group.label}>
-              <div className="flex items-center gap-3 mb-7">
-                <div className="w-2 h-7 rounded-full brand-gradient" />
+              <div className="flex flex-col items-center text-center mb-8">
+                <div className="w-12 h-1 rounded-full brand-gradient mb-3" />
                 <h2 className="text-2xl sm:text-3xl font-semibold text-navy">
                   {group.label}
                 </h2>
@@ -59,20 +59,20 @@ export default function SolutionsPage() {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className="group bg-white rounded-2xl border border-mist p-7 hover:border-teal/60 hover:shadow-lg transition-all flex flex-col justify-between"
+                    className="group bg-white rounded-2xl border border-mist p-8 hover:border-teal/60 hover:shadow-lg transition-all flex flex-col items-center justify-between text-center"
                   >
-                    <div>
-                      <div className="w-12 h-12 rounded-xl bg-ice border border-mist flex items-center justify-center text-cobalt group-hover:bg-teal group-hover:text-white group-hover:border-teal transition-colors mb-5">
-                        <DynamicIcon name={item.icon} className="w-6 h-6" />
+                    <div className="flex flex-col items-center">
+                      <div className="w-14 h-14 rounded-xl bg-ice border border-mist flex items-center justify-center text-cobalt group-hover:bg-teal group-hover:text-white group-hover:border-teal transition-colors mb-5">
+                        <DynamicIcon name={item.icon} className="w-7 h-7" />
                       </div>
                       <h3 className="text-xl font-semibold text-navy group-hover:text-cobalt transition-colors">
                         {item.title}
                       </h3>
-                      <p className="mt-2.5 text-[15px] text-slate-body leading-relaxed">
+                      <p className="mt-3 text-[15px] text-slate-body leading-relaxed">
                         {item.description}
                       </p>
                     </div>
-                    <div className="mt-6 pt-4 border-t border-mist/70 inline-flex items-center gap-1.5 text-sm font-semibold text-cobalt group-hover:text-teal">
+                    <div className="mt-6 pt-4 w-full border-t border-mist/70 inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-cobalt group-hover:text-teal">
                       <span>View solution details</span>
                       <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                     </div>
