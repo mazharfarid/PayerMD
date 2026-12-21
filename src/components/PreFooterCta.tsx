@@ -36,7 +36,7 @@ export function PreFooterCta({
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row lg:flex-col gap-3 w-full lg:w-auto shrink-0">
+          <div className="hidden lg:flex lg:flex-col gap-3 lg:w-auto shrink-0">
             <Link
               href="/schedule-a-demo"
               className="btn-demo btn-demo-lg"
