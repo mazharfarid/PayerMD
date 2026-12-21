@@ -6,15 +6,14 @@ const ITEMS = [
   { icon: Plug, title: "100+ EHR Systems", sub: "Seamless integration" },
 ];
 
-/** CureMD-style continuously scrolling text strip shown directly below the hero. */
+/** CureMD-style slim continuously scrolling text strip directly below the hero. */
 export function TrustMarquee() {
-  // Repeat items so the track is always wider than the viewport, then duplicate for a seamless loop.
   const row = [...ITEMS, ...ITEMS, ...ITEMS];
 
   return (
     <section
       aria-label="PayerMD highlights"
-      className="relative w-full overflow-hidden bg-white border-b border-mist py-5 lg:py-6"
+      className="relative w-full overflow-hidden bg-white border-b border-mist py-3"
     >
       <ul className="sr-only">
         {ITEMS.map((i) => (
@@ -31,16 +30,13 @@ export function TrustMarquee() {
               const Icon = item.icon;
               return (
                 <div key={`${copy}-${idx}`} className="flex items-center shrink-0">
-                  <div className="flex items-center gap-3 px-8 lg:px-12">
-                    <Icon className="w-7 h-7 lg:w-8 lg:h-8 text-teal shrink-0" strokeWidth={1.75} />
-                    <span className="text-[20px] lg:text-[26px] font-semibold text-navy whitespace-nowrap">
-                      {item.title}
-                    </span>
-                    <span className="text-[16px] lg:text-[20px] font-normal text-slate-body whitespace-nowrap">
-                      {item.sub}
+                  <div className="flex items-center gap-2 px-7 lg:px-10 text-[15px] font-normal text-[#222222] leading-snug whitespace-nowrap">
+                    <Icon className="w-4 h-4 text-teal shrink-0" strokeWidth={1.75} />
+                    <span>
+                      {item.title} &mdash; {item.sub}
                     </span>
                   </div>
-                  <span className="w-2 h-2 rounded-full bg-aqua shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-aqua/80 shrink-0" />
                 </div>
               );
             })}
@@ -50,4 +46,3 @@ export function TrustMarquee() {
     </section>
   );
 }
-
