@@ -459,21 +459,21 @@ export function Header() {
         </div>
       )}
 
-      {/* CureMD-style fixed bottom Call / Demo bar (mobile & tablet only) */}
+      {/* CureMD-style fixed bottom Call / Request Demo bar (mobile & tablet only) */}
       <div className="lg:hidden fixed inset-x-0 bottom-0 z-[55] h-[56px] grid grid-cols-2 bg-navy text-white shadow-[0_-2px_10px_rgba(0,0,0,0.15)]">
         <a
           href="tel:+18338347233"
-          className="flex items-center justify-center gap-2.5 text-[18px] font-normal border-r border-white/25 active:bg-navy-dark"
+          className="flex items-center justify-center gap-2 text-[16px] font-normal border-r border-white/25 active:bg-navy-dark"
         >
-          <Phone className="w-5 h-5 fill-white" aria-hidden="true" />
+          <Phone className="w-4 h-4 fill-white shrink-0" aria-hidden="true" />
           <span>Call</span>
         </a>
         <Link
           href="/schedule-a-demo"
-          className="flex items-center justify-center gap-2.5 text-[18px] font-normal bg-teal active:bg-teal-deep"
+          className="flex items-center justify-center gap-2 text-[16px] font-normal bg-teal active:bg-teal-deep whitespace-nowrap"
         >
-          <MousePointerClick className="w-5 h-5" aria-hidden="true" />
-          <span>Demo</span>
+          <MousePointerClick className="w-4 h-4 shrink-0" aria-hidden="true" />
+          <span>Request Demo</span>
         </Link>
       </div>
     </header>

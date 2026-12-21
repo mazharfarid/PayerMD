@@ -127,15 +127,12 @@ export default function HomePage() {
             </p>
 
             <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-              <Link href="/schedule-a-demo" className="btn-demo btn-demo-lg">
-                <span>Request Demo</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </Link>
               <Link
                 href="/solutions"
                 className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-[6px] bg-white/10 hover:bg-white/20 text-white border border-white/35 backdrop-blur-xs font-medium text-[15px] transition-all min-h-[50px]"
               >
                 <span>Explore Solutions</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
             </div>
 
