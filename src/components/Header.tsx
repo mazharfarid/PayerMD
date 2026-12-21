@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
@@ -11,6 +11,7 @@ import {
   Phone,
   ShieldCheck,
   ArrowRight,
+  MousePointerClick,
 } from "lucide-react";
 import {
   SOLUTIONS_MENU,
@@ -80,7 +81,7 @@ export function Header() {
           }`}
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-[68px] lg:h-[85px] flex items-center lg:items-stretch justify-between gap-4">
-          {/* Logo (Left, vertically centered — balanced inside compact CureMD header) */}
+          {/* Logo (Left, vertically centered â€” balanced inside compact CureMD header) */}
           <Link
             href="/"
             className="flex items-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt rounded-md"
@@ -96,9 +97,9 @@ export function Header() {
             />
           </Link>
 
-          {/* Desktop Right Side: Compact Top Utility Row (Support • Sales + Phone) + 4 Nav Buttons & Request Demo */}
+          {/* Desktop Right Side: Compact Top Utility Row (Support â€¢ Sales + Phone) + 4 Nav Buttons & Request Demo */}
           <div className="hidden lg:flex flex-col items-end justify-between pt-[8px] pb-[10px] ml-auto">
-            {/* Top Utility Links — Light/Regular 13px (NOT bold), exact CureMD spacing */}
+            {/* Top Utility Links â€” Light/Regular 13px (NOT bold), exact CureMD spacing */}
             <div className="flex items-center h-[18px] text-[14px] font-normal text-[#222222] leading-none">
               <Link
                 href="/contact"
@@ -279,7 +280,7 @@ export function Header() {
                         Specialty-Focused Billing Pods
                       </p>
                       <p className="text-sm text-slate-body mt-0.5">
-                        Tailored CPT®, ICD-10-CM, and payer policy workflows across 60+ U.S. medical specialties.
+                        Tailored CPTÂ®, ICD-10-CM, and payer policy workflows across 60+ U.S. medical specialties.
                       </p>
                     </div>
                     <Link
@@ -366,139 +367,116 @@ export function Header() {
         )}
       </div>
 
-      {/* Mobile Slide-Out Drawer */}
+
+      {/* Mobile Slide-Out Drawer — mirrors desktop: Solutions, Specialties, Company, Resources */}
       {mobileOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-[68px] bottom-0 bg-white z-50 overflow-y-auto border-t border-mist">
-          <div className="px-4 py-5 space-y-2">
-            {/* Mobile Quick Support & Sales Row */}
-            <div className="flex items-center justify-between gap-3 pb-3 mb-2 border-b border-mist text-sm">
-              <div className="flex items-center gap-3">
-                <Link href="/contact" className="underline text-navy font-medium py-1">
-                  Support
-                </Link>
-                <span className="text-slate-body" aria-hidden="true">&bull;</span>
-                <Link href="/schedule-a-demo" className="underline text-navy font-medium py-1">
-                  Sales
-                </Link>
-              </div>
-              <a href="tel:+18338347233" className="font-semibold text-cobalt py-1">
+        <div className="lg:hidden fixed inset-x-0 top-[68px] bottom-[56px] bg-white z-50 overflow-y-auto border-t border-mist">
+          <div className="px-4 py-4">
+            {/* Support • Sales + Phone (same as desktop utility row) */}
+            <div className="flex items-center flex-wrap gap-x-2 gap-y-1 pb-3 mb-1 border-b border-mist text-[14px] font-normal text-[#222222]">
+              <Link href="/contact" className="underline decoration-1 underline-offset-[3px] py-2">
+                Support
+              </Link>
+              <span className="text-[9px]" aria-hidden="true">&bull;</span>
+              <Link href="/schedule-a-demo" className="underline decoration-1 underline-offset-[3px] py-2">
+                Sales
+              </Link>
+              <a href="tel:+18338347233" className="py-2 pl-1">
                 +1 (833) 834-7233
               </a>
             </div>
 
-            {/* Solutions Accordion */}
-            <div className="border-b border-mist pb-2">
-              <button
-                type="button"
-                onClick={() =>
-                  setMobileSection(mobileSection === "solutions" ? null : "solutions")
-                }
-                aria-expanded={mobileSection === "solutions"}
-                className="w-full flex items-center justify-between py-3 px-2 text-base font-bold text-navy min-h-[44px]"
-              >
-                Solutions
-                <ChevronDown
-                  className={`w-5 h-5 transition-transform ${mobileSection === "solutions" ? "rotate-180 text-teal" : ""
-                    }`}
-                  aria-hidden="true"
-                />
-              </button>
-              {mobileSection === "solutions" && (
-                <div className="pl-2 pb-3 space-y-1">
-                  <Link
-                    href="/solutions"
-                    className="block py-2.5 px-3 rounded-lg text-sm font-semibold text-cobalt hover:bg-ice min-h-[44px]"
+            {(
+              [
+                {
+                  key: "solutions",
+                  label: "Solutions",
+                  overview: { title: "All Solutions", href: "/solutions" },
+                  items: SOLUTIONS_MENU.flatMap((g) => g.items),
+                },
+                {
+                  key: "specialties",
+                  label: "Specialties",
+                  overview: { title: "All Specialties", href: "/specialties" },
+                  items: SPECIALTIES_MENU,
+                },
+                {
+                  key: "company",
+                  label: "Company",
+                  overview: null,
+                  items: COMPANY_MENU,
+                },
+                {
+                  key: "resources",
+                  label: "Resources",
+                  overview: null,
+                  items: RESOURCES_MENU,
+                },
+              ] as const
+            ).map((section) => {
+              const isOpen = mobileSection === section.key;
+              return (
+                <div key={section.key} className="border-b border-mist">
+                  <button
+                    type="button"
+                    onClick={() => setMobileSection(isOpen ? null : section.key)}
+                    aria-expanded={isOpen}
+                    className="w-full flex items-center justify-between py-3.5 px-1 text-[16px] font-normal text-[#111827] min-h-[48px]"
                   >
-                    All Solutions Overview
-                  </Link>
-                  {SOLUTIONS_MENU.flatMap((g) => g.items).map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className="block py-2.5 px-3 rounded-lg text-sm font-medium text-navy hover:bg-ice min-h-[44px]"
-                    >
-                      {item.title}
-                    </Link>
-                  ))}
+                    <span>{section.label}</span>
+                    <ChevronDown
+                      className={`w-4 h-4 stroke-[1.5] transition-transform duration-200 ${
+                        isOpen ? "rotate-180 text-teal" : "text-[#111827]/75"
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
+                  {isOpen && (
+                    <div className="pb-3 space-y-0.5">
+                      {section.overview && (
+                        <Link
+                          href={section.overview.href}
+                          className="flex items-center py-2.5 px-3 rounded-lg text-[15px] font-semibold text-cobalt hover:bg-ice min-h-[44px]"
+                        >
+                          {section.overview.title}
+                        </Link>
+                      )}
+                      {section.items.map((item) => (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          className="flex items-center gap-3 py-2.5 px-3 rounded-lg text-[15px] text-navy hover:bg-ice min-h-[44px]"
+                        >
+                          <DynamicIcon name={item.icon} className="w-4 h-4 text-cobalt shrink-0" />
+                          <span>{item.title}</span>
+                        </Link>
+                      ))}
+                    </div>
+                  )}
                 </div>
-              )}
-            </div>
-
-            {/* Specialties Accordion */}
-            <div className="border-b border-mist pb-2">
-              <button
-                type="button"
-                onClick={() =>
-                  setMobileSection(mobileSection === "specialties" ? null : "specialties")
-                }
-                aria-expanded={mobileSection === "specialties"}
-                className="w-full flex items-center justify-between py-3 px-2 text-base font-bold text-navy min-h-[44px]"
-              >
-                Specialties
-                <ChevronDown
-                  className={`w-5 h-5 transition-transform ${mobileSection === "specialties" ? "rotate-180 text-teal" : ""
-                    }`}
-                  aria-hidden="true"
-                />
-              </button>
-              {mobileSection === "specialties" && (
-                <div className="pl-2 pb-3 grid grid-cols-1 gap-1">
-                  <Link
-                    href="/specialties"
-                    className="block py-2.5 px-3 rounded-lg text-sm font-semibold text-cobalt hover:bg-ice min-h-[44px]"
-                  >
-                    All Specialties Directory
-                  </Link>
-                  {SPECIALTIES_MENU.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className="block py-2.5 px-3 rounded-lg text-sm font-medium text-navy hover:bg-ice min-h-[44px]"
-                    >
-                      {item.title}
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* Resources & Company Direct Links */}
-            <div className="border-b border-mist pb-2 space-y-1">
-              {[
-                { label: "Blog", href: "/blog" },
-                { label: "Whitepapers", href: "/whitepapers" },
-                { label: "About Us", href: "/about" },
-                { label: "Contact Us", href: "/contact" },
-              ].map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="flex items-center py-3 px-2 text-base font-bold text-navy hover:text-cobalt min-h-[44px]"
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </div>
-
-            {/* Mobile CTAs */}
-            <div className="pt-4 space-y-3">
-              <Link
-                href="/schedule-a-demo"
-                className="btn-demo btn-demo-lg w-full"
-              >
-                Request Demo
-              </Link>
-              <a
-                href="tel:+18338347233"
-                className="flex items-center justify-center gap-2 w-full py-3.5 px-5 rounded-md border border-mist text-navy font-semibold text-base min-h-[48px]"
-              >
-                <Phone className="w-4 h-4 text-teal" aria-hidden="true" />
-                Call +1 (833) 834-7233
-              </a>
-            </div>
+              );
+            })}
           </div>
         </div>
       )}
+
+      {/* CureMD-style fixed bottom Call / Demo bar (mobile & tablet only) */}
+      <div className="lg:hidden fixed inset-x-0 bottom-0 z-[55] h-[56px] grid grid-cols-2 bg-navy text-white shadow-[0_-2px_10px_rgba(0,0,0,0.15)]">
+        <a
+          href="tel:+18338347233"
+          className="flex items-center justify-center gap-2.5 text-[18px] font-normal border-r border-white/25 active:bg-navy-dark"
+        >
+          <Phone className="w-5 h-5 fill-white" aria-hidden="true" />
+          <span>Call</span>
+        </a>
+        <Link
+          href="/schedule-a-demo"
+          className="flex items-center justify-center gap-2.5 text-[18px] font-normal bg-teal active:bg-teal-deep"
+        >
+          <MousePointerClick className="w-5 h-5" aria-hidden="true" />
+          <span>Demo</span>
+        </Link>
+      </div>
     </header>
   );
 }

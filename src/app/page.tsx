@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import Image from "next/image";
 import {
   ArrowRight,
@@ -11,6 +11,7 @@ import { SPECIALTIES_MENU, EHR_INTEGRATIONS } from "@/data/navigation";
 import { getPageContent } from "@/lib/content";
 import { DynamicIcon } from "@/components/IconMap";
 import { TestimonialsCarousel } from "@/components/TestimonialsCarousel";
+import { TrustMarquee } from "@/components/TrustMarquee";
 import { PreFooterCta } from "@/components/PreFooterCta";
 
 const SOLUTION_LINKS: Record<string, { href: string; icon: string }> = {
@@ -138,38 +139,12 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <div className="mt-10 pt-7 border-t border-white/15 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-xl">
-              <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center text-aqua shrink-0">
-                  <ShieldCheck className="w-5 h-5" aria-hidden="true" />
-                </div>
-                <div>
-                  <div className="text-xs font-bold text-white">HIPAA Compliant</div>
-                  <div className="text-[11px] text-white/85">End-to-end PHI security</div>
-                </div>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center text-aqua shrink-0">
-                  <Lock className="w-5 h-5" aria-hidden="true" />
-                </div>
-                <div>
-                  <div className="text-xs font-bold text-white">Trusted Since 2013</div>
-                  <div className="text-[11px] text-white/85">All 50 U.S. states</div>
-                </div>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center text-aqua shrink-0">
-                  <CheckCircle2 className="w-5 h-5" aria-hidden="true" />
-                </div>
-                <div>
-                  <div className="text-xs font-bold text-white">100+ EHR Systems</div>
-                  <div className="text-[11px] text-white/85">Seamless integration</div>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </section>
+
+      {/* CureMD-style scrolling marquee directly below the hero */}
+      <TrustMarquee />
 
       {/* 2. SECTION 0: Comprehensive Healthcare Billing and Management Services (9 Verbatim Cards) */}
       {solutionsSec && (

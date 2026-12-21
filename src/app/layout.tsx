@@ -89,7 +89,7 @@ export default function RootLayout({
 
   return (
     <html lang="en" className={plusJakarta.variable}>
-      <body className="min-h-screen flex flex-col bg-white text-slate-body antialiased">
+      <body className="min-h-screen flex flex-col bg-white text-slate-body antialiased pb-[56px] lg:pb-0">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
