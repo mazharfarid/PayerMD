@@ -1,10 +1,7 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import Image from "next/image";
 import {
   ArrowRight,
-  CheckCircle2,
-  ShieldCheck,
-  Lock,
   HelpCircle,
 } from "lucide-react";
 import { SPECIALTIES_MENU, EHR_INTEGRATIONS } from "@/data/navigation";
@@ -12,6 +9,7 @@ import { getPageContent } from "@/lib/content";
 import { DynamicIcon } from "@/components/IconMap";
 import { TestimonialsCarousel } from "@/components/TestimonialsCarousel";
 import { TrustMarquee } from "@/components/TrustMarquee";
+import { HeroSlider, type HeroSlide } from "@/components/HeroSlider";
 import { PreFooterCta } from "@/components/PreFooterCta";
 
 const SOLUTION_LINKS: Record<string, { href: string; icon: string }> = {
@@ -71,7 +69,50 @@ const HOME_FAQ_QUESTIONS = [
 
 export default function HomePage() {
   const home = getPageContent("home")!;
+  const solutionsPage = getPageContent("solutions");
+  const specialtiesPage = getPageContent("specialties");
   const sections = home.sections;
+
+  const heroSlides: HeroSlide[] = [
+    {
+      image: "/images/hero-slide-1.jpg",
+      imageAlt:
+        "PayerMD Revenue Cycle Management dashboard and healthcare specialist reviewing claims turnaround and financial analytics",
+      badge: home.hero.subtitle || "Simplifying Billing, Amplifying Revenue",
+      title: home.hero.h1,
+      description: home.hero.intro,
+      ctaLabel: "Explore Solutions",
+      ctaHref: "/solutions",
+    },
+    {
+      image: "/images/hero-slide-2.jpg",
+      imageAlt:
+        "PayerMD Claims Adjudication Dashboard with medical billing specialist and physician collaborating",
+      badge:
+        solutionsPage?.hero.subtitle ||
+        "Service-Led Support Across Billing, Coding, and RCM",
+      title:
+        solutionsPage?.hero.h1 ||
+        "Advanced Medical Billing Solutions Across the Revenue Cycle",
+      description: solutionsPage?.hero.intro || home.hero.intro,
+      ctaLabel: "View All Solutions",
+      ctaHref: "/solutions",
+    },
+    {
+      image: "/images/hero-slide-3.jpg",
+      imageAlt:
+        "PayerMD Revenue Cycle Management specialist monitoring first-pass claim acceptance and denial management",
+      badge:
+        specialtiesPage?.hero.subtitle ||
+        "Specialty-Focused Expertise Across 60+ Specialties",
+      title:
+        specialtiesPage?.hero.h1 ||
+        "Medical Billing Specialists for Complex Specialty Workflows",
+      description: specialtiesPage?.hero.intro || home.hero.intro,
+      ctaLabel: "Explore Specialties",
+      ctaHref: "/specialties",
+    },
+  ];
 
   const solutionsSec = sections[0];
   const complianceSec = sections[1];
@@ -89,56 +130,8 @@ export default function HomePage() {
 
   return (
     <>
-      {/* 1. FULL-BLEED CUREMD-STYLE HERO SECTION (100% Verbatim payermd.net Hero Text Overlaid Above Image) */}
-      <section className="relative w-full min-h-[580px] lg:min-h-[650px] flex items-center overflow-hidden bg-navy-dark">
-        <Image
-          src="/images/hero-home-1.jpg"
-          alt="PayerMD healthcare physician and revenue cycle specialist collaborating in a modern U.S. medical practice"
-          fill
-          priority
-          fetchPriority="high"
-          sizes="100vw"
-          className="object-cover object-[72%_center] lg:object-center select-none"
-        />
-        <div
-          className="absolute inset-0 bg-gradient-to-r from-[#001B40]/95 via-[#002657]/82 to-transparent"
-          aria-hidden="true"
-        />
-        <div
-          className="absolute inset-0 bg-gradient-to-t from-[#001B40]/60 via-transparent to-transparent lg:from-[#001B40]/35"
-          aria-hidden="true"
-        />
-
-        <div className="relative z-10 mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
-          <div className="max-w-2xl animate-fade-up">
-            {home.hero.subtitle && (
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-xs text-xs font-bold tracking-wide text-aqua mb-6">
-                <span className="w-2 h-2 rounded-full bg-aqua" />
-                <span>{home.hero.subtitle}</span>
-              </div>
-            )}
-
-            <h1 className="text-[34px] sm:text-[44px] lg:text-[52px] font-bold text-white leading-[1.13] tracking-tight">
-              {home.hero.h1}
-            </h1>
-
-            <p className="mt-5 text-[16px] sm:text-[18px] text-white/90 leading-[1.65] max-w-xl">
-              {home.hero.intro}
-            </p>
-
-            <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-              <Link
-                href="/solutions"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-[6px] bg-white/10 hover:bg-white/20 text-white border border-white/35 backdrop-blur-xs font-medium text-[15px] transition-all min-h-[50px]"
-              >
-                <span>Explore Solutions</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </Link>
-            </div>
-
-          </div>
-        </div>
-      </section>
+      {/* 1. FULL-BLEED CUREMD-STYLE 3-IMAGE HERO SLIDER (Desktop overlay + CureMD stacked mobile behavior) */}
+      <HeroSlider slides={heroSlides} />
 
       {/* CureMD-style scrolling marquee directly below the hero */}
       <TrustMarquee />
