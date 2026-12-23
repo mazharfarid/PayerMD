@@ -40,17 +40,9 @@ export function ComingSoonPage({
               <Clock className="w-8 h-8" aria-hidden="true" />
             </div>
 
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-teal/10 text-teal text-xs font-bold uppercase tracking-wider mb-4">
-              Coming Soon
-            </span>
-
             <h2 className="text-[28px] sm:text-[36px] font-bold text-navy leading-tight">
               Coming Soon
             </h2>
-
-            <p className="mt-4 text-base text-slate-body leading-relaxed max-w-lg">
-              We are currently preparing the content for <strong className="font-semibold text-navy">{title}</strong>. Please check back soon for full details.
-            </p>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <Link
@@ -60,12 +52,6 @@ export function ComingSoonPage({
                 <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                 <span>Back to Home</span>
               </Link>
-              <Link
-                href="/patient-benefits-eligibility"
-                className="inline-flex items-center justify-center px-6 py-3 rounded-[6px] bg-white hover:bg-ice text-navy border border-mist hover:border-cobalt text-sm font-semibold transition-colors min-h-[44px]"
-              >
-                Benefits Verification
-              </Link>
             </div>
           </div>
         </div>
@@ -73,3 +59,4 @@ export function ComingSoonPage({
     </>
   );
 }
+
