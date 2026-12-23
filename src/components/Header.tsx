@@ -9,8 +9,7 @@ import {
   Menu,
   X,
   Phone,
-  ShieldCheck,
-  ArrowRight,
+  Clock,
   MousePointerClick,
 } from "lucide-react";
 import {
@@ -22,6 +21,15 @@ import {
 import { DynamicIcon } from "./IconMap";
 
 type MenuKey = "solutions" | "specialties" | "resources" | "company" | null;
+
+const ACTIVE_SOLUTIONS = SOLUTIONS_MENU.flatMap((g) => g.items).filter(
+  (i) => i.href === "/patient-benefits-eligibility"
+);
+const ACTIVE_SPECIALTIES = SPECIALTIES_MENU.filter(
+  (i) => i.href === "/behavioral-health" || i.href === "/cardiology"
+);
+const ACTIVE_COMPANY = COMPANY_MENU.filter((i) => i.href === "/about");
+const ACTIVE_RESOURCES = RESOURCES_MENU.filter((i) => i.href === "/blog");
 
 export function Header() {
   const pathname = usePathname();
@@ -75,13 +83,14 @@ export function Header() {
 
       {/* Exact CureMD White Header: Logo Left, Stacked Utility + Nav & Square Shining Demo Button Right */}
       <div
-        className={`backdrop-blur-md transition-all duration-200 border-b ${scrolled
-          ? "bg-white/98 border-mist shadow-md shadow-navy/8"
-          : "bg-white border-mist/80"
-          }`}
+        className={`backdrop-blur-md transition-all duration-200 border-b ${
+          scrolled
+            ? "bg-white/98 border-mist shadow-md shadow-navy/8"
+            : "bg-white border-mist/80"
+        }`}
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-[68px] lg:h-[85px] flex items-center lg:items-stretch justify-between gap-4">
-          {/* Logo (Left, vertically centered â€” balanced inside compact CureMD header) */}
+          {/* Logo (Left, vertically centered) */}
           <Link
             href="/"
             className="flex items-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt rounded-md"
@@ -97,9 +106,8 @@ export function Header() {
             />
           </Link>
 
-          {/* Desktop Right Side: Compact Top Utility Row (Support â€¢ Sales + Phone) + 4 Nav Buttons & Request Demo */}
+          {/* Desktop Right Side: Top Utility Row (Support • Sales + Phone) + 4 Nav Tabs & Request Demo */}
           <div className="hidden lg:flex flex-col items-end justify-between pt-[8px] pb-[10px] ml-auto">
-            {/* Top Utility Links â€” Light/Regular 13px (NOT bold), exact CureMD spacing */}
             <div className="flex items-center h-[18px] text-[14px] font-normal text-[#222222] leading-none">
               <Link
                 href="/contact"
@@ -124,7 +132,6 @@ export function Header() {
               </a>
             </div>
 
-            {/* Bottom Main Nav Row (Exactly 4 Buttons: Solutions, Specialties, Company, Resources) + Request Demo */}
             <div className="flex items-center h-[37px]">
               <nav
                 aria-label="Primary navigation"
@@ -147,15 +154,17 @@ export function Header() {
                       aria-haspopup="true"
                       onMouseEnter={() => setOpenMenu(key)}
                       onClick={() => setOpenMenu(isOpen ? null : key)}
-                      className={`relative inline-flex items-center gap-1 px-1 py-1.5 text-[15px] font-normal transition-colors cursor-pointer ${isOpen
-                        ? "text-cobalt"
-                        : "text-[#111827] hover:text-cobalt"
-                        }`}
+                      className={`relative inline-flex items-center gap-1 px-1 py-1.5 text-[15px] font-normal transition-colors cursor-pointer ${
+                        isOpen
+                          ? "text-cobalt"
+                          : "text-[#111827] hover:text-cobalt"
+                      }`}
                     >
                       <span>{label}</span>
                       <ChevronDown
-                        className={`w-3.5 h-3.5 stroke-[1.5] transition-transform duration-200 ${isOpen ? "rotate-180 text-teal" : "text-[#111827]/75"
-                          }`}
+                        className={`w-3.5 h-3.5 stroke-[1.5] transition-transform duration-200 ${
+                          isOpen ? "rotate-180 text-teal" : "text-[#111827]/75"
+                        }`}
                         aria-hidden="true"
                       />
                       {isOpen && (
@@ -169,7 +178,6 @@ export function Header() {
                 })}
               </nav>
 
-              {/* Compact CureMD-exact Request Demo Button */}
               <div className="pl-9 flex items-center">
                 <Link href="/schedule-a-demo" className="btn-demo">
                   <span>Request Demo</span>
@@ -190,7 +198,7 @@ export function Header() {
           </button>
         </div>
 
-        {/* Desktop Mega-Menu Dropdown Panels */}
+        {/* Desktop Mega-Menu Dropdown Panels — Active pages + Coming Soon */}
         {openMenu && (
           <div
             onMouseLeave={() => setOpenMenu(null)}
@@ -198,128 +206,95 @@ export function Header() {
           >
             <div className="mx-auto max-w-7xl px-6 lg:px-8 py-7">
               {openMenu === "solutions" && (
-                <div className="grid grid-cols-12 gap-8">
-                  <div className="col-span-9 grid grid-cols-3 gap-6">
-                    {SOLUTIONS_MENU.map((group) => (
-                      <div key={group.label}>
-                        <p className="text-xs font-bold uppercase tracking-wider text-teal mb-3 px-2">
-                          {group.label}
-                        </p>
-                        <ul className="space-y-1">
-                          {group.items.map((item) => (
-                            <li key={item.href}>
-                              <Link
-                                href={item.href}
-                                onClick={() => setOpenMenu(null)}
-                                className="group flex items-start gap-3 p-2.5 rounded-xl hover:bg-ice transition-colors"
-                              >
-                                <div className="mt-0.5 w-9 h-9 rounded-lg bg-ice group-hover:bg-white border border-mist flex items-center justify-center text-cobalt group-hover:text-teal shrink-0 transition-colors">
-                                  <DynamicIcon name={item.icon} className="w-4 h-4" />
-                                </div>
-                                <div>
-                                  <div className="flex items-center gap-2">
-                                    <span className="text-sm font-semibold text-navy group-hover:text-cobalt transition-colors">
-                                      {item.title}
-                                    </span>
-                                    {item.badge && (
-                                      <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-teal/15 text-teal-deep">
-                                        {item.badge}
-                                      </span>
-                                    )}
-                                  </div>
-                                  <p className="text-xs text-slate-body mt-0.5 leading-snug">
-                                    {item.description}
-                                  </p>
-                                </div>
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
+                <div className="grid grid-cols-2 gap-5 max-w-2xl">
+                  {ACTIVE_SOLUTIONS.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setOpenMenu(null)}
+                      className="group p-4 rounded-xl border border-mist hover:border-teal/50 hover:bg-ice/60 transition-all"
+                    >
+                      <div className="w-10 h-10 rounded-lg bg-ice border border-mist flex items-center justify-center text-cobalt group-hover:text-teal mb-3">
+                        <DynamicIcon name={item.icon} className="w-5 h-5" />
                       </div>
-                    ))}
-                  </div>
-                  <div className="col-span-3 rounded-2xl bg-navy text-white p-6 flex flex-col justify-between">
-                    <div>
-                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-aqua mb-2">
-                        <ShieldCheck className="w-4 h-4" aria-hidden="true" />
-                        Free Revenue Cycle Audit
-                      </span>
-                      <h3 className="text-lg font-bold text-white leading-snug">
-                        Uncover Hidden Revenue Leakage in 48 Hours
-                      </h3>
-                      <p className="text-xs text-white/85 mt-2 leading-relaxed">
-                        Our certified RCM specialists review your denials, aging A/R, and payer mix to pinpoint immediate collection gains.
+                      <div className="text-sm font-bold text-navy group-hover:text-cobalt">
+                        {item.title}
+                      </div>
+                      <p className="text-xs text-slate-body mt-1 leading-relaxed">
+                        {item.description}
                       </p>
+                    </Link>
+                  ))}
+                  <div className="p-4 rounded-xl border border-dashed border-mist bg-ice/40 flex flex-col items-center justify-center text-center">
+                    <div className="w-10 h-10 rounded-lg bg-white border border-mist flex items-center justify-center text-teal mb-2.5">
+                      <Clock className="w-5 h-5" aria-hidden="true" />
                     </div>
-                    <div className="mt-5 flex flex-col gap-2">
-                      <Link
-                        href="/schedule-a-demo"
-                        onClick={() => setOpenMenu(null)}
-                        className="btn-demo w-full"
-                      >
-                        Schedule Audit
-                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                      </Link>
-                      <Link
-                        href="/solutions"
-                        onClick={() => setOpenMenu(null)}
-                        className="text-center text-xs text-aqua hover:underline py-1.5"
-                      >
-                        View all solutions &rarr;
-                      </Link>
-                    </div>
+                    <div className="text-sm font-bold text-navy">Coming Soon</div>
                   </div>
                 </div>
               )}
 
               {openMenu === "specialties" && (
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div>
-                      <p className="text-xs font-bold uppercase tracking-wider text-teal">
-                        Specialty-Focused Billing Pods
-                      </p>
-                      <p className="text-sm text-slate-body mt-0.5">
-                        Tailored CPTÂ®, ICD-10-CM, and payer policy workflows across 60+ U.S. medical specialties.
-                      </p>
-                    </div>
+                <div className="grid grid-cols-3 gap-5 max-w-4xl">
+                  {ACTIVE_SPECIALTIES.map((item) => (
                     <Link
-                      href="/specialties"
+                      key={item.href}
+                      href={item.href}
                       onClick={() => setOpenMenu(null)}
-                      className="inline-flex items-center gap-1 text-sm font-semibold text-cobalt hover:text-teal transition-colors py-1"
+                      className="group p-4 rounded-xl border border-mist hover:border-teal/50 hover:bg-ice/60 transition-all"
                     >
-                      Explore all specialties
-                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      <div className="w-10 h-10 rounded-lg bg-ice border border-mist flex items-center justify-center text-cobalt group-hover:text-teal mb-3">
+                        <DynamicIcon name={item.icon} className="w-5 h-5" />
+                      </div>
+                      <div className="text-sm font-bold text-navy group-hover:text-cobalt">
+                        {item.title}
+                      </div>
+                      <p className="text-xs text-slate-body mt-1 leading-relaxed">
+                        {item.description}
+                      </p>
                     </Link>
+                  ))}
+                  <div className="p-4 rounded-xl border border-dashed border-mist bg-ice/40 flex flex-col items-center justify-center text-center">
+                    <div className="w-10 h-10 rounded-lg bg-white border border-mist flex items-center justify-center text-teal mb-2.5">
+                      <Clock className="w-5 h-5" aria-hidden="true" />
+                    </div>
+                    <div className="text-sm font-bold text-navy">Coming Soon</div>
                   </div>
-                  <div className="grid grid-cols-4 gap-2.5">
-                    {SPECIALTIES_MENU.map((item) => (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        onClick={() => setOpenMenu(null)}
-                        className="group flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-ice transition-colors"
-                      >
-                        <div className="mt-0.5 w-8 h-8 rounded-lg bg-ice group-hover:bg-white border border-mist flex items-center justify-center text-cobalt group-hover:text-teal shrink-0">
-                          <DynamicIcon name={item.icon} className="w-4 h-4" />
-                        </div>
-                        <div>
-                          <div className="text-sm font-semibold text-navy group-hover:text-cobalt">
-                            {item.title}
-                          </div>
-                          <p className="text-xs text-slate-body leading-snug">
-                            {item.description}
-                          </p>
-                        </div>
-                      </Link>
-                    ))}
+                </div>
+              )}
+
+              {openMenu === "company" && (
+                <div className="grid grid-cols-2 gap-5 max-w-2xl">
+                  {ACTIVE_COMPANY.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setOpenMenu(null)}
+                      className="group p-4 rounded-xl border border-mist hover:border-teal/50 hover:bg-ice/60 transition-all"
+                    >
+                      <div className="w-10 h-10 rounded-lg bg-ice border border-mist flex items-center justify-center text-cobalt group-hover:text-teal mb-3">
+                        <DynamicIcon name={item.icon} className="w-5 h-5" />
+                      </div>
+                      <div className="text-sm font-bold text-navy group-hover:text-cobalt">
+                        {item.title}
+                      </div>
+                      <p className="text-xs text-slate-body mt-1 leading-relaxed">
+                        {item.description}
+                      </p>
+                    </Link>
+                  ))}
+                  <div className="p-4 rounded-xl border border-dashed border-mist bg-ice/40 flex flex-col items-center justify-center text-center">
+                    <div className="w-10 h-10 rounded-lg bg-white border border-mist flex items-center justify-center text-teal mb-2.5">
+                      <Clock className="w-5 h-5" aria-hidden="true" />
+                    </div>
+                    <div className="text-sm font-bold text-navy">Coming Soon</div>
                   </div>
                 </div>
               )}
 
               {openMenu === "resources" && (
-                <div className="grid grid-cols-4 gap-5">
-                  {RESOURCES_MENU.map((item) => (
+                <div className="grid grid-cols-2 gap-5 max-w-2xl">
+                  {ACTIVE_RESOURCES.map((item) => (
                     <Link
                       key={item.href}
                       href={item.href}
@@ -337,29 +312,12 @@ export function Header() {
                       </p>
                     </Link>
                   ))}
-                </div>
-              )}
-
-              {openMenu === "company" && (
-                <div className="grid grid-cols-3 gap-6 max-w-4xl">
-                  {COMPANY_MENU.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={() => setOpenMenu(null)}
-                      className="group p-4 rounded-xl border border-mist hover:border-teal/50 hover:bg-ice/60 transition-all"
-                    >
-                      <div className="w-10 h-10 rounded-lg bg-ice border border-mist flex items-center justify-center text-cobalt group-hover:text-teal mb-3">
-                        <DynamicIcon name={item.icon} className="w-5 h-5" />
-                      </div>
-                      <div className="text-sm font-bold text-navy group-hover:text-cobalt">
-                        {item.title}
-                      </div>
-                      <p className="text-xs text-slate-body mt-1 leading-relaxed">
-                        {item.description}
-                      </p>
-                    </Link>
-                  ))}
+                  <div className="p-4 rounded-xl border border-dashed border-mist bg-ice/40 flex flex-col items-center justify-center text-center">
+                    <div className="w-10 h-10 rounded-lg bg-white border border-mist flex items-center justify-center text-teal mb-2.5">
+                      <Clock className="w-5 h-5" aria-hidden="true" />
+                    </div>
+                    <div className="text-sm font-bold text-navy">Coming Soon</div>
+                  </div>
                 </div>
               )}
             </div>
@@ -367,12 +325,10 @@ export function Header() {
         )}
       </div>
 
-
-      {/* Mobile Slide-Out Drawer — mirrors desktop: Solutions, Specialties, Company, Resources */}
+      {/* Mobile Slide-Out Drawer — mirrors desktop: Active pages + Coming Soon */}
       {mobileOpen && (
         <div className="lg:hidden fixed inset-x-0 top-[68px] bottom-[56px] bg-white z-50 overflow-y-auto border-t border-mist">
           <div className="px-4 py-4">
-            {/* Support • Sales + Phone (same as desktop utility row) */}
             <div className="flex items-center flex-wrap gap-x-2 gap-y-1 pb-3 mb-1 border-b border-mist text-[14px] font-normal text-[#222222]">
               <Link href="/contact" className="underline decoration-1 underline-offset-[3px] py-2">
                 Support
@@ -391,26 +347,22 @@ export function Header() {
                 {
                   key: "solutions",
                   label: "Solutions",
-                  overview: { title: "All Solutions", href: "/solutions" },
-                  items: SOLUTIONS_MENU.flatMap((g) => g.items),
+                  items: ACTIVE_SOLUTIONS,
                 },
                 {
                   key: "specialties",
                   label: "Specialties",
-                  overview: { title: "All Specialties", href: "/specialties" },
-                  items: SPECIALTIES_MENU,
+                  items: ACTIVE_SPECIALTIES,
                 },
                 {
                   key: "company",
                   label: "Company",
-                  overview: null,
-                  items: COMPANY_MENU,
+                  items: ACTIVE_COMPANY,
                 },
                 {
                   key: "resources",
                   label: "Resources",
-                  overview: null,
-                  items: RESOURCES_MENU,
+                  items: ACTIVE_RESOURCES,
                 },
               ] as const
             ).map((section) => {
@@ -425,21 +377,14 @@ export function Header() {
                   >
                     <span>{section.label}</span>
                     <ChevronDown
-                      className={`w-4 h-4 stroke-[1.5] transition-transform duration-200 ${isOpen ? "rotate-180 text-teal" : "text-[#111827]/75"
-                        }`}
+                      className={`w-4 h-4 stroke-[1.5] transition-transform duration-200 ${
+                        isOpen ? "rotate-180 text-teal" : "text-[#111827]/75"
+                      }`}
                       aria-hidden="true"
                     />
                   </button>
                   {isOpen && (
                     <div className="pb-3 space-y-0.5">
-                      {section.overview && (
-                        <Link
-                          href={section.overview.href}
-                          className="flex items-center py-2.5 px-3 rounded-lg text-[15px] font-semibold text-cobalt hover:bg-ice min-h-[44px]"
-                        >
-                          {section.overview.title}
-                        </Link>
-                      )}
                       {section.items.map((item) => (
                         <Link
                           key={item.href}
@@ -450,6 +395,10 @@ export function Header() {
                           <span>{item.title}</span>
                         </Link>
                       ))}
+                      <div className="flex items-center gap-3 py-2.5 px-3 rounded-lg text-[14px] text-slate-body">
+                        <Clock className="w-4 h-4 text-teal shrink-0" aria-hidden="true" />
+                        <span>Coming Soon</span>
+                      </div>
                     </div>
                   )}
                 </div>
