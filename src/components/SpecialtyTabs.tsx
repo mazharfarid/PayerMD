@@ -46,8 +46,8 @@ export function SpecialtyTabs() {
     activeTab === "all" || !currentCategory || !("slugs" in currentCategory)
       ? SPECIALTIES_MENU
       : SPECIALTIES_MENU.filter((s) =>
-          (currentCategory.slugs as readonly string[]).includes(s.href)
-        );
+        (currentCategory.slugs as readonly string[]).includes(s.href)
+      );
 
   return (
     <div>
@@ -66,11 +66,10 @@ export function SpecialtyTabs() {
               role="tab"
               aria-selected={isActive}
               onClick={() => setActiveTab(cat.id)}
-              className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all cursor-pointer min-h-[44px] ${
-                isActive
-                  ? "bg-navy text-white shadow-sm"
-                  : "bg-white text-navy border border-mist hover:border-cobalt hover:text-cobalt"
-              }`}
+              className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all cursor-pointer min-h-[44px] ${isActive
+                ? "bg-navy text-white shadow-sm"
+                : "bg-white text-navy border border-mist hover:border-cobalt hover:text-cobalt"
+                }`}
             >
               {cat.label}
             </button>
