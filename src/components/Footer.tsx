@@ -15,11 +15,11 @@ export function Footer() {
           <div className="lg:col-span-4 space-y-5">
             <Link href="/" className="inline-block bg-white rounded-xl px-3.5 py-2 shadow-sm">
               <Image
-                src="/images/logo.png"
+                src="/images/logo.webp"
                 alt="PayerMD Healthcare Logo"
                 width={156}
-                height={39}
-                className="h-9 w-auto object-contain"
+                height={36}
+                className="h-8 w-auto object-contain"
               />
             </Link>
             <p className="text-sm text-white/85 leading-relaxed max-w-sm">

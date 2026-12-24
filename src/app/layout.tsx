@@ -74,7 +74,7 @@ export default function RootLayout({
     name: BRAND.name,
     legalName: BRAND.legalName,
     url: BRAND.domain,
-    logo: `${BRAND.domain}/images/logo.png`,
+    logo: `${BRAND.domain}/images/logo.webp`,
     telephone: BRAND.phone,
     email: BRAND.email,
     address: {

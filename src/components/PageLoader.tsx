@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 
-export function PayerMdSpinner({ size = 64 }: { size?: number }) {
+export function PayerMdSpinner({ size = 56 }: { size?: number }) {
   return (
     <div className="flex flex-col items-center justify-center gap-4">
       <div
         className="relative flex items-center justify-center"
-        style={{ width: size + 24, height: size + 24 }}
+        style={{ width: size + 28, height: size + 28 }}
       >
         {/* Outer rotating CureMD-style arc ring */}
         <svg
@@ -16,13 +17,7 @@ export function PayerMdSpinner({ size = 64 }: { size?: number }) {
           fill="none"
           aria-hidden="true"
         >
-          <circle
-            cx="50"
-            cy="50"
-            r="46"
-            stroke="#E2EBF2"
-            strokeWidth="3"
-          />
+          <circle cx="50" cy="50" r="46" stroke="#E2EBF2" strokeWidth="3" />
           <path
             d="M50 4 A46 46 0 0 1 96 50"
             stroke="url(#payermdRingGrad)"
@@ -31,49 +26,22 @@ export function PayerMdSpinner({ size = 64 }: { size?: number }) {
           />
           <defs>
             <linearGradient id="payermdRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#0066CC" />
-              <stop offset="55%" stopColor="#00A3A6" />
+              <stop offset="0%" stopColor="#005BB5" />
+              <stop offset="55%" stopColor="#00767A" />
               <stop offset="100%" stopColor="#14C4C0" />
             </linearGradient>
           </defs>
         </svg>
 
-        {/* Rotating PayerMD Emblem Mark */}
-        <svg
+        {/* Rotating PayerMD Icon */}
+        <Image
+          src="/images/icon.png"
+          alt="PayerMD"
           width={size}
           height={size}
-          viewBox="0 0 80 80"
-          fill="none"
-          className="animate-logo-spin drop-shadow-sm"
-          aria-hidden="true"
-        >
-          <defs>
-            <linearGradient id="pmdCobalt" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#0066CC" />
-              <stop offset="100%" stopColor="#002657" />
-            </linearGradient>
-            <linearGradient id="pmdTeal" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#14C4C0" />
-              <stop offset="100%" stopColor="#00A3A6" />
-            </linearGradient>
-          </defs>
-          {/* Outer stylized medical shield/orbit ribbon */}
-          <path
-            d="M40 8C57.673 8 72 22.327 72 40C72 48.2 68.9 55.68 63.8 61.34"
-            stroke="url(#pmdCobalt)"
-            strokeWidth="7.5"
-            strokeLinecap="round"
-          />
-          <path
-            d="M40 72C22.327 72 8 57.673 8 40C8 31.8 11.1 24.32 16.2 18.66"
-            stroke="url(#pmdTeal)"
-            strokeWidth="7.5"
-            strokeLinecap="round"
-          />
-          {/* Inner medical cross */}
-          <rect x="35.5" y="25" width="9" height="30" rx="2.5" fill="#002657" />
-          <rect x="25" y="35.5" width="30" height="9" rx="2.5" fill="#00A3A6" />
-        </svg>
+          priority
+          className="animate-logo-spin object-contain drop-shadow-sm"
+        />
       </div>
 
       <div className="flex items-center gap-0.5 text-lg font-extrabold tracking-tight">
@@ -105,7 +73,6 @@ export function PageLoader() {
       onReady();
     } else {
       window.addEventListener("load", onReady, { once: true });
-      // Fallback safety so loader never blocks
       minTimer = setTimeout(hide, 1200);
     }
 
@@ -122,11 +89,11 @@ export function PageLoader() {
     <div
       role="status"
       aria-label="Loading PayerMD"
-      className={`fixed inset-0 z-[100] flex items-center justify-center bg-white transition-opacity duration-350 ${fading ? "opacity-0 pointer-events-none" : "opacity-100"
-        }`}
+      className={`fixed inset-0 z-[100] flex items-center justify-center bg-white transition-opacity duration-350 ${
+        fading ? "opacity-0 pointer-events-none" : "opacity-100"
+      }`}
     >
-      <PayerMdSpinner size={60} />
+      <PayerMdSpinner size={52} />
     </div>
   );
 }
-

@@ -97,12 +97,12 @@ export function Header() {
             aria-label="PayerMD Home"
           >
             <Image
-              src="/images/logo.png"
+              src="/images/logo.webp"
               alt="PayerMD Healthcare Logo"
-              width={280}
-              height={70}
+              width={240}
+              height={48}
               priority
-              className="h-[54px] lg:h-[70px] w-auto object-contain"
+              className="h-[36px] sm:h-[40px] lg:h-[46px] w-auto object-contain"
             />
           </Link>
 
