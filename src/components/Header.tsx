@@ -97,7 +97,7 @@ export function Header() {
             aria-label="PayerMD Home"
           >
             <Image
-              src="/images/logo.webp"
+              src="/images/payermd-logo.webp"
               alt="PayerMD Healthcare Logo"
               width={240}
               height={48}

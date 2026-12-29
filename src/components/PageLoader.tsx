@@ -35,7 +35,7 @@ export function PayerMdSpinner({ size = 56 }: { size?: number }) {
 
         {/* Rotating PayerMD Icon */}
         <Image
-          src="/images/icon.png"
+          src="/images/payermd-icon.png"
           alt="PayerMD"
           width={size}
           height={size}
