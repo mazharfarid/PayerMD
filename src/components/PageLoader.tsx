@@ -43,11 +43,6 @@ export function PayerMdSpinner({ size = 56 }: { size?: number }) {
           className="animate-logo-spin object-contain drop-shadow-sm"
         />
       </div>
-
-      <div className="flex items-center gap-0.5 text-lg font-extrabold tracking-tight">
-        <span className="text-navy">Payer</span>
-        <span className="text-teal">MD</span>
-      </div>
     </div>
   );
 }
