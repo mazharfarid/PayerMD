@@ -15,7 +15,7 @@ export function Footer() {
           <div className="lg:col-span-4 space-y-5">
             <Link href="/" className="inline-block bg-white rounded-xl px-3.5 py-2 shadow-sm">
               <Image
-                src="/images/logo.webp"
+                src="/images/payermd-logo.webp"
                 alt="PayerMD Healthcare Logo"
                 width={156}
                 height={36}
